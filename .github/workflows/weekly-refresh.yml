@@ -28,6 +28,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to publish."
           else
-            git commit -m "Weekly refresh $(date -u +%F)"
+            git commit -m "Weekly refresh $(TZ=America/Los_Angeles date +%F)"
             git push
           fi
