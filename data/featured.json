@@ -5,6 +5,12 @@
    "itemId": "arxiv-2602.22732",
    "carryForward": false,
    "rationale": "GR4AD is the most directly testable ads paper in the starter set: a complete generative-recommendation stack for advertising — business-aware UA-SID tokenization, LazyAR decoding, value-aware learning (VSL + ranking-guided RSPO), and dynamic beam serving — fully deployed in Kuaishou's ads system, with large-scale A/B tests reporting up to +4.2% ad revenue over the incumbent DLRM stack. Every stage maps to a decision an ads team can prototype, and the baseline it beats is the stack most ads teams actually run."
+  },
+  {
+   "date": "2026-11-30",
+   "itemId": "arxiv-2611.34068",
+   "carryForward": false,
+   "rationale": "Selected by the weekly refresh as the most relevant new paper (Academic / other, arXiv, 2026-11-25): Ad platforms and marketplaces show bidders a bid landscape, the estimated chance of winning at each candidate bid, and increasingly let agents built on reasoning language models choose the bid. We give six open reasoning"
   }
  ]
 }

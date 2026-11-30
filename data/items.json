@@ -1,6 +1,188 @@
 {
  "items": [
   {
+   "id": "arxiv-2611.34068",
+   "type": "paper",
+   "system": "Budget, Readout or Reasoning? Where Smal",
+   "title": "Budget, Readout or Reasoning? Where Small Reasoning Models Lose Value in Auction Bidding",
+   "company": "Academic / other",
+   "date": "2026-11-25",
+   "updated": "2026-11-25",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.34068",
+   "pdf": "https://arxiv.org/pdf/2611.34068",
+   "authors": [
+    "Mahbod Khaleti",
+    "Seyed Reza Tavakoli",
+    "Baran Hoseini",
+    "Alireza Noori",
+    "Amir Amini",
+    "Koorosh Aslansefat",
+    "+2 more"
+   ],
+   "topics": [
+    "Ranking"
+   ],
+   "category": "ads",
+   "summary": "Ad platforms and marketplaces show bidders a bid landscape, the estimated chance of winning at each candidate bid, and increasingly let agents built on reasoning language models choose the bid. We give six open reasoning models of 4B to 14B parameters such landscapes, with win curves from eBay closing prices and from a simulated advertising market (AuctionNet), and score their bids on held-out auctions against an exact calculator. Because the agent is handed the estimates, the lost value can be split by cause. Two failures belong to the models. They pass over the best option even when the valu",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Ad platforms and marketplaces show bidders a bid landscape, the estimated chance of winning at each candidate bid, and increasingly let agents built on reasoning language models choose the bid.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.33036",
+   "type": "paper",
+   "system": "Towards Realistic Evaluation of Uncertai",
+   "title": "Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems",
+   "company": "Academic / other",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.33036",
+   "pdf": "https://arxiv.org/pdf/2611.33036",
+   "authors": [
+    "Hao Wu",
+    "Sipeng Chen",
+    "Weikai Li",
+    "Tianyi Chen",
+    "Qiancheng Yang",
+    "Hang Zhou",
+    "+3 more"
+   ],
+   "topics": [
+    "Ranking",
+    "Targeting & eligibility",
+    "LLM rankers"
+   ],
+   "category": "search-recsys",
+   "summary": "Large language models (LLMs) provide a flexible interface for recommendation systems. However, their issued rankings require reliable instance-level uncertainty monitoring. In this scenario, comparing uncertainty quantification (UQ) methods becomes challenging because LLM rankers lack a standard item-classification head. Their scores may depend on option labels, prompts, generation procedures, and the available user and item evidence. Existing methods derive uncertainty from different sources and apply it at different stages of the recommendation process. Some methods evaluate an issued rankin",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Large language models (LLMs) provide a flexible interface for recommendation systems.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.32855",
+   "type": "paper",
+   "system": "Speculative Decoding for Semantic-ID-Bas",
+   "title": "Speculative Decoding for Semantic-ID-Based Generative Recommendations",
+   "company": "Academic / other",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.32855",
+   "pdf": "https://arxiv.org/pdf/2611.32855",
+   "authors": [
+    "Harshal A. Chaudhari"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Ranking",
+    "Sequence modeling",
+    "Targeting & eligibility"
+   ],
+   "category": "search-recsys",
+   "summary": "Generative recommender systems with Semantic IDs (SIDs) represent each item as a short sequence of $L$ discrete tokens and use a sequence model to predict the next item's tokens from a user's history. Industry-scale deployments typically use these models to retrieve multiple candidates per request with constrained beam search. However, this incurs a fixed cost of $L$ sequential model calls per request, and accuracy degrades as the SID generator becomes less sharp, without a guarantee on how close the output is to the exact top-$K$. Production systems therefore cannot detect degraded retrieval ",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Generative recommender systems with Semantic IDs (SIDs) represent each item as a short sequence of $L$ discrete tokens and use a sequence model to predict the next item's tokens from a user's history.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.33240",
+   "type": "paper",
+   "system": "Learning the Platform, Not the Learner",
+   "title": "Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers",
+   "company": "Academic / other",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.33240",
+   "pdf": "https://arxiv.org/pdf/2611.33240",
+   "authors": [
+    "Youssef Jdidou"
+   ],
+   "topics": [
+    "Ranking",
+    "LLM rankers"
+   ],
+   "category": "search-recsys",
+   "summary": "Educational recommenders are usually compared offline, by how well they predict the next activity in logs of tutoring systems, learning applications and MOOCs, where the next activity is largely decided by the platform: teachers assign problem sets, tutors draw problems until mastery, engines select questions. On eight public datasets from five platforms, we compare four structural predictors, which use nothing about the learner beyond the last activity, with ten personalised recommenders and with open-weight LLM rankers from 0.5 to 7 billion parameters, under two protocols. The structural pre",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Educational recommenders are usually compared offline, by how well they predict the next activity in logs of tutoring systems, learning applications and MOOCs, where the next activity is largely decided by the platform: teachers assign problem sets, tutors draw problems until mastery, engines select questions.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.32590",
+   "type": "paper",
+   "system": "LazUnirec",
+   "title": "LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation",
+   "company": "Academic / other",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.32590",
+   "pdf": "https://arxiv.org/pdf/2611.32590",
+   "authors": [
+    "Xiaodong Li",
+    "Junfeng Zhang",
+    "Shichao Nie",
+    "Ziyue Guo",
+    "Yiming Liu",
+    "Xinxin Xu",
+    "+6 more"
+   ],
+   "topics": [
+    "Retrieval",
+    "Ranking",
+    "Sequence modeling"
+   ],
+   "category": "search-recsys",
+   "summary": "Modern industrial recommendation systems typically divide retrieval and ranking into two separate cascaded stages, leading to inconsistent optimization objectives, redundant encoding of user sequences, and a waste of computational resources. Previous efforts have investigated using Transformers to model both retrieval and ranking simultaneously. However, these studies still face two major limitations: (1) Since retrieval and ranking share a single Transformer backbone, the gradient conflict arises when the gradient directions of the two tasks are inconsistent. (2) When gradient conflict occurs",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Modern industrial recommendation systems typically divide retrieval and ranking into two separate cascaded stages, leading to inconsistent optimization objectives, redundant encoding of user sequences, and a waste of computational resources.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
    "id": "arxiv-2611.26531",
    "type": "paper",
    "system": "Cost-aware agentic feature optimization",
