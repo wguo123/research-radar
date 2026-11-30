@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Radar — What's next in ads ML?</title>
+<meta name="description" content="Research Radar tracks LLMs and generative methods in ads targeting, retrieval, and ranking, plus adjacent search and organic recommendation work.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7ef; --card:#ffffff; --ink:#17351f; --ink-dim:#4c5b4f;
+  --green:#14532d; --green-deep:#0e3a1f; --pale:#e3eedd; --pale-2:#eef4e6;
+  --border:#ddd8c6; --lime:#b2f24a; --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.site{position:sticky;top:0;z-index:40;background:rgba(250,247,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;gap:14px;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:28px;height:28px;border-radius:50%}
+nav.shortcuts{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.shortcuts a, nav.shortcuts button{font:inherit;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;background:none;border:1px solid transparent;border-radius:999px;padding:5px 11px;cursor:pointer}
+nav.shortcuts a:hover, nav.shortcuts button:hover{background:var(--pale-2)}
+nav.shortcuts button.active{background:var(--green);color:#fff}
+.saved-count{background:var(--green);color:#fff;border-radius:999px;font-size:12px;padding:0 7px;margin-left:4px;font-weight:700}
+button.active .saved-count{background:#fff;color:var(--green)}
+.hero{padding:30px 0 8px}
+.review-date{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);font-weight:700}
+h1{font-size:clamp(30px,5.2vw,46px);line-height:1.08;margin:6px 0 8px;font-weight:900;overflow-wrap:break-word}
+.hero p{max-width:720px;color:var(--ink-dim);font-size:17px;margin:0}
+section{padding:26px 0 6px}
+h2{font-size:24px;font-weight:900;margin:0 0 4px}
+.section-sub{color:var(--ink-dim);margin:0 0 14px;max-width:760px}
+.featured-panel{background:var(--green-deep);color:#f2f7ec;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;margin-top:18px}
+.featured-panel .kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.featured-panel h3{font-size:clamp(20px,3vw,27px);line-height:1.2;margin:8px 0 10px;font-weight:900;overflow-wrap:break-word}
+.featured-panel p{margin:0;color:#dcebdc}
+.featured-panel .why{border-left:1px solid rgba(255,255,255,.25);padding-left:22px}
+.featured-panel .why h4{margin:2px 0 8px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--lime)}
+.featured-panel .meta-line{font-size:13px;color:#bcd6ba;margin-top:12px}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:7px 15px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.light{background:var(--lime);border-color:var(--lime);color:var(--green-deep)}
+.btn.small{padding:4px 12px;font-size:13px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.save-btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+.save-btn[aria-pressed="true"]{background:var(--green);color:#fff}
+.controls{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px}
+.controls .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls input[type="search"]{flex:1 1 220px;font:inherit;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink)}
+.controls select{font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--pale-2);color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.chip-label{font-size:13px;color:var(--ink-dim);font-weight:700;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.card h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:700;overflow-wrap:break-word}
+.card .summary{color:var(--ink-dim);margin:0}
+.meta-line{font-size:13px;color:var(--ink-dim);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.pill{font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:2px 8px;background:var(--pale);color:var(--green-deep);text-transform:uppercase}
+.pill.ads{background:#fdeec9;color:#6b4e00}
+.pill.industry{background:#e2e8f5;color:#27355c}
+.company-badge{font-size:12px;font-weight:700;color:var(--green);background:var(--pale-2);border:1px solid var(--border);border-radius:6px;padding:1px 7px}
+.topic-tags{font-size:12px;color:var(--ink-dim)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--pale-2);font-size:13px;letter-spacing:.02em}
+tr:last-child td{border-bottom:none}
+.note{background:var(--pale-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;color:var(--ink-dim);font-size:14px}
+.note strong{color:var(--ink)}
+dialog{border:1px solid var(--border);border-radius:16px;max-width:760px;width:calc(100% - 32px);max-height:88vh;overflow:auto;padding:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(14,40,22,.5)}
+.brief-body{padding:22px 24px}
+.brief-body h3{font-size:21px;line-height:1.25;margin:4px 0 10px;overflow-wrap:break-word}
+.brief-body h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:16px 0 4px}
+.brief-body p{margin:0;color:#2c4231}
+.brief-close{position:sticky;top:0;float:right;margin:12px 12px 0 0}
+.empty{color:var(--ink-dim);background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;color:var(--ink-dim);font-size:13px}
+.history-item{border-left:3px solid var(--green);padding:2px 0 2px 14px;margin-bottom:14px}
+.history-item .date{font-weight:700;font-size:13px;color:var(--green)}
+@media (max-width:720px){
+  .featured-panel{grid-template-columns:1fr}
+  .featured-panel .why{border-left:none;border-top:1px solid rgba(255,255,255,.25);padding-left:0;padding-top:14px}
+  table{font-size:13px}
+  th,td{padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon-512.png" alt="">Research Radar</a>
+    <nav class="shortcuts" aria-label="Sections">
+      <a href="#feed">Research feed</a>
+      <a href="#archive">Paper archive</a>
+      <a href="#industry">Industry systems</a>
+      <a href="#cited">Most cited</a>
+      <button id="savedToggle" type="button" aria-pressed="false">Saved<span class="saved-count" id="savedCount">0</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="review-date">Last successful research review: <span id="reviewDate">—</span></div>
+    <h1>What's next in ads ML?</h1>
+    <p>Research Radar tracks LLMs and generative methods in ads targeting, retrieval, and ranking — and also covers adjacent search and organic recommendation work, with a note on what each development could mean for an ads team.</p>
+  </div>
+
+  <div id="featuredSlot"></div>
+
+  <section id="feed" aria-labelledby="feed-h">
+    <h2 id="feed-h">Research feed</h2>
+    <p class="section-sub">Papers and first-party industry reports, newest first. Open a brief for what changed, what was measured, and what it could mean for targeting, retrieval, and ranking.</p>
+    <div class="controls">
+      <div class="row">
+        <input type="search" id="q" placeholder="Search titles, systems, companies… (try TikTok, Snapchat, Taobao)" aria-label="Search the feed">
+        <select id="companyFilter" aria-label="Company filter"><option value="">All companies</option></select>
+        <select id="typeFilter" aria-label="Source type filter">
+          <option value="">All source types</option><option value="paper">Papers</option><option value="industry">Industry reports</option>
+        </select>
+        <select id="sortSel" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+      </div>
+      <div class="chip-label" id="topicLabel">Topics (multi-select — an item matches if it has any selected topic):</div>
+      <div class="chips" id="topicChips" role="group" aria-labelledby="topicLabel"></div>
+    </div>
+    <div id="feedList"></div>
+  </section>
+
+  <section id="industry" aria-labelledby="industry-h">
+    <h2 id="industry-h">Industry systems</h2>
+    <p class="section-sub">Named production systems with a concrete engineering lesson, side by side. System names open the matching brief.</p>
+    <div style="overflow-x:auto"><table id="industryTable">
+      <thead><tr><th>System / company</th><th>Stage addressed</th><th>Reported results</th><th>What to test in an ads stack</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3 style="margin:20px 0 8px">Proposed tests</h3>
+    <div class="note" id="proposedTests"></div>
+  </section>
+
+  <section id="cited" aria-labelledby="cited-h">
+    <h2 id="cited-h">Most cited</h2>
+    <p class="section-sub" id="citedMeta">—</p>
+    <div class="chips" style="margin-bottom:12px" role="group" aria-label="Most cited filter">
+      <button class="chip cited-chip" data-cat="" aria-pressed="true" type="button">All</button>
+      <button class="chip cited-chip" data-cat="ads" aria-pressed="false" type="button">Ads</button>
+      <button class="chip cited-chip" data-cat="search-recsys" aria-pressed="false" type="button">Search &amp; recommendation</button>
+    </div>
+    <div style="overflow-x:auto"><table id="citedTable">
+      <thead><tr><th>Paper</th><th>Company</th><th>Published</th><th>Citations (OpenAlex)</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="note" id="citedNote" style="margin-top:12px"></div>
+  </section>
+
+  <section id="archive" aria-labelledby="archive-h">
+    <h2 id="archive-h">Paper archive &amp; featured history</h2>
+    <p class="section-sub">Every featured pick with its original rationale, then every collected paper, newest first.</p>
+    <h3 style="margin:14px 0 10px">Featured history</h3>
+    <div id="featuredHistory"></div>
+    <h3 style="margin:20px 0 10px">All papers</h3>
+    <div id="archiveList"></div>
+  </section>
+
+  <footer>
+    Sources are public primary sources only: arXiv records verified by title match against the arXiv API, and first-party engineering blogs. Citation counts come from OpenAlex. The feed refreshes weekly; saved items live only in your browser (localStorage).
+  </footer>
+</main>
+
+<dialog id="briefDialog" aria-labelledby="briefTitle">
+  <button class="btn ghost small brief-close" id="briefClose" type="button">Close</button>
+  <div class="brief-body" id="briefBody"></div>
+</dialog>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = d => { if(!d) return "—"; const t = new Date(d + "T00:00:00Z"); return t.toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}); };
+
+const ALIASES = { tiktok:"ByteDance", douyin:"ByteDance", snapchat:"Snap", taobao:"Alibaba",
+  facebook:"Meta", instagram:"Meta", reels:"Meta", "shangou":"Alibaba" };
+
+const INDUSTRY_ROWS = [
+ {id:"meta-gem-2026", stage:"Ranking — central foundation model",
+  results:"18.9% conversion and 12% CTR improvement across ad surfaces; +5.8% / +4.1% / +1.6% conversion uplift (Facebook / Instagram / off-site) over the past year — company-reported",
+  test:"Precompute foundation-model representations into one vertical ranker; measure transfer gain per millisecond of latency."},
+ {id:"meta-andromeda-2026", stage:"Retrieval",
+  results:">1B ads/sec per GPU server (100× vs the 2024 system); +2.4% Facebook conversions since 2025 — company-reported",
+  test:"Eligibility-aware scoring deeper in retrieval for selective requests; profile HBM vs network bottlenecks before adding model capacity."},
+ {id:"arxiv-2608.30255", stage:"Retrieval — item-to-item, dynamic product ads",
+  results:"+0.390% CTR / +10.832% CVR vs the multimodal control online; deployed in production",
+  test:"First Shopping retrieval test: co-engagement-tuned vs content-only embeddings at the same candidate budget, eligibility rules, and ranker."},
+ {id:"arxiv-2609.39327", stage:"Retrieval — generative, end-to-end (Douyin Ads)",
+  results:"Serves hundreds of millions of daily users; extensive online A/B improvements reported without a headline figure",
+  test:"Audit your semantic-ID tokenizer for representation collapse and item-collision rates under catalog churn."},
+ {id:"arxiv-2611.12180", stage:"Retrieval — geo-constrained search ads",
+  results:"+3.8% ad impressions, +4.2% ad revenue; >150M queries/day on a 0.1B backbone",
+  test:"Conditional: pilot geo-prefix semantic IDs only if post-generation geographic truncation is causing material candidate loss — measure that loss first."},
+ {id:"arxiv-2602.22732", stage:"Generative recommendation for advertising",
+  results:"Up to +4.2% ad revenue vs the DLRM-based stack in large-scale A/B tests; fully deployed",
+  test:"Pilot business-aware semantic IDs (UA-SID) with dynamic beam serving on one ads surface."},
+ {id:"arxiv-2610.33435", stage:"Retrieval — Related Pins (adjacent evidence, organic)",
+  results:"Fresh Pin saves +3.60%, overall saves +0.62%, end-to-end latency −0.7%; nearest-neighbor search eliminated",
+  test:"Token-efficient SID histories to fit longer behavioral context into generative retrieval.", adjacent:true}
+];
+
+const PROPOSED_TESTS = [
+ "<strong>1. CAMIE-style embeddings — the first Shopping retrieval test.</strong> Compare co-engagement-tuned and content-only embeddings at the same candidate budget, eligibility rules, and ranker. Measure eligible recall@K by catalog age and p95 retrieval latency, then trace the incremental candidates through ranking and the auction.",
+ "<strong>2. Andromeda-style eligibility-aware scoring — next, for selective requests.</strong> Push advertiser targeting/eligibility evaluation deeper into retrieval for narrowly targeted requests instead of scoring a pre-filtered subset.",
+ "<strong>3. TS-GEAR geo-semantic IDs — conditional.</strong> Adopt geo-prefix semantic IDs only if geographic constraints are causing material candidate loss in your stack; measure the post-generation truncation loss first."
+];
+
+let ITEMS = [], BY_ID = {}, CITED = null, FEATURED_HIST = [], META = {};
+let saved = new Set(JSON.parse(localStorage.getItem("research-radar-saved-v1") || "[]"));
+let savedOnly = false, citedCat = "", lastFocus = null;
+const topicSel = new Set();
+
+function persistSaved(){ localStorage.setItem("research-radar-saved-v1", JSON.stringify([...saved])); }
+function syncSavedUI(){
+  $("#savedCount").textContent = saved.size;
+  document.querySelectorAll(".save-btn").forEach(b => {
+    const on = saved.has(b.dataset.id);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "Saved ✓" : "Save";
+  });
+}
+function saveBtn(id){ return `<button class="save-btn" type="button" data-id="${esc(id)}" aria-pressed="${saved.has(id)}">${saved.has(id) ? "Saved ✓" : "Save"}</button>`; }
+
+function cardHTML(it){
+  const pills = [
+    it.type === "industry" ? `<span class="pill industry">Industry report</span>` : `<span class="pill">Paper</span>`,
+    it.category === "ads" ? `<span class="pill ads">Ads</span>` : `<span class="pill">Search &amp; recsys</span>`
+  ].join(" ");
+  return `<article class="card">
+    <div class="meta-line">${pills}<span class="company-badge">${esc(it.company)}</span><span>${esc(it.source_name)} · ${fmtDate(it.date)}</span></div>
+    <h3>${esc(it.title)}</h3>
+    <p class="summary">${esc(it.summary)}</p>
+    <div class="meta-line" style="margin-top:8px"><span class="topic-tags">${it.topics.map(esc).join(" · ")}</span></div>
+    <div class="btn-row">
+      <button class="btn small brief-btn" type="button" data-id="${esc(it.id)}">Read brief</button>
+      ${saveBtn(it.id)}
+      <a class="btn ghost small" href="${esc(it.url)}" target="_blank" rel="noopener">Original source</a>
+    </div></article>`;
+}
+
+function matchesSearch(it, q){
+  if(!q) return true;
+  const hay = (it.title + " " + it.system + " " + it.company + " " + it.topics.join(" ") + " " + it.summary).toLowerCase();
+  if(hay.includes(q)) return true;
+  const target = ALIASES[q];
+  return target ? it.company === target : false;
+}
+function renderFeed(){
+  const q = $("#q").value.trim().toLowerCase();
+  const comp = $("#companyFilter").value, type = $("#typeFilter").value, sort = $("#sortSel").value;
+  let list = ITEMS.filter(it =>
+    (!savedOnly || saved.has(it.id)) &&
+    matchesSearch(it, q) &&
+    (!comp || it.company === comp) &&
+    (!type || it.type === type) &&
+    (topicSel.size === 0 || it.topics.some(t => topicSel.has(t))));
+  list.sort((a,b) => sort === "new" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+  $("#feedList").innerHTML = list.length ? list.map(cardHTML).join("") :
+    `<div class="empty">${savedOnly ? "Nothing saved matches these filters yet. Save items with the Save button and they will appear here." : "No items match these filters."}</div>`;
+  syncSavedUI();
+}
+function renderFeatured(){
+  const cur = FEATURED_HIST[FEATURED_HIST.length - 1];
+  const slot = $("#featuredSlot");
+  if(!cur || !BY_ID[cur.itemId]){ slot.innerHTML = ""; return; }
+  const it = BY_ID[cur.itemId];
+  slot.innerHTML = `<div class="featured-panel" role="region" aria-label="Featured paper">
+    <div>
+      <div class="kicker">★ Featured paper · ${fmtDate(cur.date)}</div>
+      <h3>${esc(it.title)}</h3>
+      <p>${esc(it.summary)}</p>
+      <div class="btn-row">
+        <button class="btn light small brief-btn" type="button" data-id="${esc(it.id)}">Read brief</button>
+        ${saveBtn(it.id)}
+        <a class="btn small" style="background:transparent;border-color:#bcd6ba;color:#eaf4e6" href="${esc(it.url)}" target="_blank" rel="noopener">Original source</a>
+      </div>
+      <div class="meta-line" style="color:#bcd6ba">${esc(it.company)} · ${esc(it.source_name)} · ${fmtDate(it.date)}</div>
+    </div>
+    <div class="why"><h4>Why it's worth reading</h4><p>${esc(cur.rationale)}</p></div>
+  </div>`;
+}
+function renderHistory(){
+  $("#featuredHistory").innerHTML = FEATURED_HIST.slice().reverse().map(h => {
+    const it = BY_ID[h.itemId];
+    if(!it) return "";
+    return `<div class="history-item"><div class="date">${fmtDate(h.date)}${h.carryForward ? " · carried forward" : ""}</div>
+      <div><strong>${esc(it.system)}</strong> — ${esc(it.title)}</div>
+      <p style="margin:4px 0;color:var(--ink-dim)">${esc(h.rationale)}</p>
+      <div class="btn-row" style="margin-top:6px"><button class="btn ghost small brief-btn" type="button" data-id="${esc(it.id)}">Read brief</button>${saveBtn(it.id)}</div></div>`;
+  }).join("");
+}
+function renderArchive(){
+  const papers = ITEMS.filter(i => i.type === "paper").slice().sort((a,b) => b.date.localeCompare(a.date));
+  $("#archiveList").innerHTML = papers.map(cardHTML).join("");
+}
+function renderIndustry(){
+  const tb = $("#industryTable tbody");
+  tb.innerHTML = INDUSTRY_ROWS.map(r => {
+    const it = BY_ID[r.id]; if(!it) return "";
+    return `<tr>
+      <td><button class="brief-btn" type="button" data-id="${esc(it.id)}" style="font:inherit;font-weight:700;color:var(--green);background:none;border:none;padding:0;cursor:pointer;text-align:left;text-decoration:underline">${esc(it.system)}</button><br>
+      <span style="color:var(--ink-dim)">${esc(it.company)}${r.adjacent ? " · adjacent (organic)" : ""}</span></td>
+      <td>${esc(r.stage)}</td><td>${esc(r.results)}</td><td>${esc(r.test)}</td>
+      <td>${saveBtn(it.id)}</td></tr>`;
+  }).join("");
+  $("#proposedTests").innerHTML = PROPOSED_TESTS.map(p => `<p style="margin:0 0 10px">${p}</p>`).join("");
+}
+function renderCited(){
+  const m = CITED.meta;
+  $("#citedMeta").textContent = `Rolling three-year window: ${fmtDate(m.windowStart)} → ${fmtDate(m.windowEnd)} · Citation snapshot: ${m.snapshotDate ? fmtDate(m.snapshotDate) : "pending first successful OpenAlex lookup"}. Counts are cumulative OpenAlex citations.`;
+  const tb = $("#citedTable tbody");
+  const rows = CITED.papers.filter(p => !citedCat || p.category === citedCat);
+  tb.innerHTML = rows.length ? rows.map(p => `<tr>
+    <td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td>
+    <td>${esc(p.company)}</td><td>${fmtDate(p.date)}</td>
+    <td>${p.citations == null ? "—" : p.citations.toLocaleString("en-US")}${p.openalex ? ` · <a href="${esc(p.openalex)}" target="_blank" rel="noopener">OpenAlex record</a>` : ""}</td></tr>`).join("")
+    : `<tr><td colspan="4">No papers in this filter.</td></tr>`;
+  $("#citedNote").innerHTML = `<strong>How this list is built.</strong> ${esc(m.methodology)}${m.snapshotStatus && m.snapshotStatus !== "ok" ? `<br><strong>Status:</strong> ${esc(m.snapshotStatus)}.` : ""}`;
+}
+
+function openBrief(id, opener){
+  const it = BY_ID[id]; if(!it) return;
+  lastFocus = opener || document.activeElement;
+  const b = it.brief || {};
+  const row = (label, val) => val ? `<h4>${label}</h4><p>${esc(val)}</p>` : "";
+  $("#briefBody").innerHTML = `
+    <div class="meta-line"><span class="pill">${it.type === "industry" ? "Industry report" : "Paper"}</span><span class="company-badge">${esc(it.company)}</span><span>${esc(it.source_name)} · ${fmtDate(it.date)}</span></div>
+    <h3 id="briefTitle">${esc(it.title)}</h3>
+    <p style="color:var(--ink-dim)">${esc(it.summary)}</p>
+    ${row("Evidence type", b.evidence)}
+    ${row("What changed", b.changed)}
+    ${row("What was measured", b.measured)}
+    ${row("Evaluation surface", b.surface)}
+    ${row("Baseline", b.baseline)}
+    <h4>Implications for an ads team</h4>
+    ${row("Targeting", b.targeting)}${row("Retrieval", b.retrieval)}${row("Ranking", b.ranking)}
+    ${row("One practical experiment", b.experiment)}
+    <div class="btn-row">
+      <a class="btn small" href="${esc(it.url)}" target="_blank" rel="noopener">Original source</a>
+      ${it.pdf ? `<a class="btn ghost small" href="${esc(it.pdf)}" target="_blank" rel="noopener">PDF</a>` : ""}
+      ${saveBtn(it.id)}
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--ink-dim)">Authors: ${esc((it.authors || []).join(", "))}. Results attributed to the source; transfer to ads is a hypothesis where the evidence is from organic surfaces.</p>`;
+  const dlg = $("#briefDialog");
+  if(!dlg.open) dlg.showModal();
+  $("#briefClose").focus();
+  syncSavedUI();
+}
+$("#briefClose").addEventListener("click", () => $("#briefDialog").close());
+$("#briefDialog").addEventListener("close", () => { if(lastFocus) lastFocus.focus(); });
+
+document.addEventListener("click", e => {
+  const sb = e.target.closest(".save-btn");
+  if(sb){
+    const id = sb.dataset.id;
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    persistSaved(); syncSavedUI();
+    if(savedOnly) renderFeed();
+    return;
+  }
+  const bb = e.target.closest(".brief-btn");
+  if(bb){ openBrief(bb.dataset.id, bb); }
+});
+$("#savedToggle").addEventListener("click", () => {
+  savedOnly = !savedOnly;
+  $("#savedToggle").classList.toggle("active", savedOnly);
+  $("#savedToggle").setAttribute("aria-pressed", savedOnly ? "true" : "false");
+  $("#feed-h").textContent = savedOnly ? "Saved items" : "Research feed";
+  renderFeed();
+  document.getElementById("feed").scrollIntoView({behavior:"smooth"});
+});
+["q","companyFilter","typeFilter","sortSel"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderFeed));
+document.querySelectorAll(".cited-chip").forEach(ch => ch.addEventListener("click", () => {
+  citedCat = ch.dataset.cat;
+  document.querySelectorAll(".cited-chip").forEach(c => c.setAttribute("aria-pressed", c === ch ? "true" : "false"));
+  renderCited();
+}));
+
+async function loadJSON(path){ const r = await fetch(path); if(!r.ok) throw new Error(path); return r.json(); }
+(async () => {
+  try{
+    const [itemsD, citedD, featD, metaD] = await Promise.all([
+      loadJSON("data/items.json"), loadJSON("data/cited.json"),
+      loadJSON("data/featured.json"), loadJSON("data/meta.json")]);
+    ITEMS = itemsD.items; BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+    CITED = citedD; FEATURED_HIST = featD.history || []; META = metaD;
+    $("#reviewDate").textContent = META.lastResearchReview ? fmtDate(META.lastResearchReview) : "—";
+    const companies = [...new Set(ITEMS.map(i => i.company))].sort();
+    $("#companyFilter").innerHTML = `<option value="">All companies</option>` + companies.map(c => `<option>${esc(c)}</option>`).join("");
+    const topics = [...new Set(ITEMS.flatMap(i => i.topics))].sort();
+    $("#topicChips").innerHTML = topics.map(t => `<button class="chip" type="button" data-topic="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("");
+    document.querySelectorAll("#topicChips .chip").forEach(ch => ch.addEventListener("click", () => {
+      const t = ch.dataset.topic;
+      topicSel.has(t) ? topicSel.delete(t) : topicSel.add(t);
+      ch.setAttribute("aria-pressed", topicSel.has(t) ? "true" : "false");
+      renderFeed();
+    }));
+    renderFeatured(); renderFeed(); renderIndustry(); renderCited(); renderHistory(); renderArchive();
+    syncSavedUI();
+  }catch(err){
+    $("#feedList").innerHTML = `<div class="empty">Could not load the research data (${esc(err.message)}). If you opened this file directly from disk, serve the folder over HTTP instead — browsers block local JSON fetches from file:// pages.</div>`;
+  }
+})();
+</script>
+</body>
+</html>
