@@ -1,0 +1,121 @@
+{
+ "meta": {
+  "windowStart": "2023-11-29",
+  "windowEnd": "2026-11-29",
+  "snapshotDate": null,
+  "snapshotStatus": "pending — OpenAlex lookup has not succeeded yet; counts fill in on the first successful weekly refresh",
+  "methodology": "Discovery: the verified starter-source set for this site (arXiv API title-match verification plus first-party engineering blogs), restricted to papers published inside the rolling three-calendar-year window. Selection: production or production-oriented work on ads targeting, retrieval, and ranking, plus clearly transferable search and organic-recommendation work, ranked by cumulative OpenAlex citation counts. Coverage limits: OpenAlex indexes arXiv preprints with a lag and merges versions; very recent papers may show zero or missing counts, and engineering reports without an OpenAlex record are excluded here and remain discoverable under Industry systems."
+ },
+ "papers": [
+  {
+   "id": "arxiv-2609.18148",
+   "title": "LIGE-GR: A Smooth Leap from Ranking to Generative Recommendation in the LLM Era",
+   "company": "Meta",
+   "date": "2026-09-16",
+   "category": "search-recsys",
+   "url": "https://arxiv.org/abs/2609.18148",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2610.33435",
+   "title": "PinGER: Token-Efficient Generative Retrieval with Semantic IDs",
+   "company": "Pinterest",
+   "date": "2026-10-24",
+   "category": "search-recsys",
+   "url": "https://arxiv.org/abs/2610.33435",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2608.30255",
+   "title": "CAMIE: Co-Engagement-Aware Multimodal Item Embeddings for Snap Dynamic Product Ads Retrieval",
+   "company": "Snap",
+   "date": "2026-08-31",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2608.30255",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2608.10257",
+   "title": "GenRec: An LLM-Backed Recommendation Ranker at Netflix",
+   "company": "Netflix",
+   "date": "2026-08-10",
+   "category": "search-recsys",
+   "url": "https://arxiv.org/abs/2608.10257",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2609.39327",
+   "title": "Generative End-to-end Ad Retrieval at Douyin",
+   "company": "ByteDance",
+   "date": "2026-09-30",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2609.39327",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2611.12180",
+   "title": "TS-GEAR: Taobao Shangou GEnerative Ad Retrieval",
+   "company": "Alibaba",
+   "date": "2026-11-09",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2611.12180",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2609.18296",
+   "title": "One-Step Retrieval Framework for Real-Time Sponsored Search Ads Using Hierarchical Text Representations",
+   "company": "Tencent",
+   "date": "2026-09-16",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2609.18296",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2602.22732",
+   "title": "Generative Recommendation for Large-Scale Advertising",
+   "company": "Kuaishou",
+   "date": "2026-02-26",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2602.22732",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2608.00938",
+   "title": "GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval",
+   "company": "Meta",
+   "date": "2026-08-02",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2608.00938",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2601.20083",
+   "title": "LLaTTE: Scaling Laws for Multi-Stage Sequence Modeling in Large-Scale Ads Recommendation",
+   "company": "Meta",
+   "date": "2026-01-27",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2601.20083",
+   "citations": null,
+   "openalex": null
+  },
+  {
+   "id": "arxiv-2611.26531",
+   "title": "Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models",
+   "company": "Meta",
+   "date": "2026-11-19",
+   "category": "ads",
+   "url": "https://arxiv.org/abs/2611.26531",
+   "citations": null,
+   "openalex": null
+  }
+ ]
+}

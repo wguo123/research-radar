@@ -1,0 +1,495 @@
+{
+ "items": [
+  {
+   "id": "arxiv-2611.26531",
+   "type": "paper",
+   "system": "Cost-aware agentic feature optimization",
+   "title": "Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models",
+   "company": "Meta",
+   "date": "2026-11-19",
+   "updated": "2026-11-19",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.26531",
+   "pdf": "https://arxiv.org/pdf/2611.26531",
+   "authors": [
+    "Chang Yang",
+    "Yao Xuan",
+    "Wendan Yan",
+    "Nhat Le",
+    "Jiang Liu",
+    "Longhao Jin",
+    "+3 more"
+   ],
+   "topics": [
+    "Feature optimization",
+    "Ranking",
+    "LLM rankers"
+   ],
+   "category": "ads",
+   "summary": "Meta's agentic system optimizes features across a whole fleet of ranking models: LLM agents propose and shortlist cross features, deterministic tools run and verify experiments, and a Researcher agent tunes selections under pipeline-cost and QPS budgets.",
+   "brief": {
+    "evidence": "Production deployment across Meta's ranking-model fleet with online A/B tests (author-reported; affiliation: Meta, Inc.)",
+    "changed": "Feature engineering becomes a fleet-level, agent-run loop: an LLM generates and shortlists cross features, importance rankings are blended (Pareto fronts for multi-task models), a Researcher agent tunes each model's selection in 10–25 asynchronous trials under resource caps, and a trimming step enforces shared pipeline budgets.",
+    "measured": "Across production models, normalized entropy improved 0.31% on average within each model's budget; trimming cut pipeline cost by 2.3% with no regression beyond measurement noise; online A/B tests improved a primary online metric by 0.20% (author-reported).",
+    "surface": "Fleet of production ranking models (paper keywords include ads ranking)",
+    "baseline": "Manual per-model feature engineering and selection",
+    "targeting": "Shared feature-pool economics apply to targeting features as much as ranking features.",
+    "retrieval": "Fleet-aware trimming stops one model's features from silently taxing every other model's pipeline.",
+    "ranking": "Feature ROI is managed as a portfolio under explicit cost caps instead of model-by-model intuition.",
+    "experiment": "Run an agent-in-the-loop feature audit on one ranking model with a hard pipeline-cost cap and an NE significance threshold, and compare against the manual selection."
+   }
+  },
+  {
+   "id": "arxiv-2611.12180",
+   "type": "paper",
+   "system": "TS-GEAR",
+   "title": "TS-GEAR: Taobao Shangou GEnerative Ad Retrieval",
+   "company": "Alibaba",
+   "date": "2026-11-09",
+   "updated": "2026-11-20",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.12180",
+   "pdf": "https://arxiv.org/pdf/2611.12180",
+   "authors": [
+    "Guofeng Tong",
+    "Xu Zhang",
+    "Guangliang Yu",
+    "Haiqiang Wang",
+    "Guannan Cong",
+    "Xing Guo",
+    "+5 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Targeting & eligibility",
+    "Search ads"
+   ],
+   "category": "ads",
+   "summary": "TS-GEAR adapts generative ad retrieval to on-demand delivery at Taobao Shangou: Geo-Semantic IDs make delivery-range reachability a prediction target instead of a post-hoc filter, and set-level RL (GMPO) discourages redundant near-duplicate candidates.",
+   "brief": {
+    "evidence": "Production deployment in Taobao Shangou's search advertising pipeline, over 150 million queries per day (author-reported)",
+    "changed": "Merchant IDs split into geographic prefixes and semantic suffixes (Geo-Semantic ID); Query-Geo Target Attention conditions behavior aggregation on the live query and location; GMPO rewrites GRPO advantages with a deduplicated group reward to optimize the retrieved set, not just individual sequences.",
+    "measured": "+3.8% ad impressions and +4.2% ad revenue online, outperforming state-of-the-art generative retrieval on HitRate and geographic validity, served with a lightweight 0.1B backbone (author-reported).",
+    "surface": "Taobao Shangou (on-demand delivery) search advertising",
+    "baseline": "State-of-the-art generative retrieval methods and the prior production approach",
+    "targeting": "Eligibility — a merchant outside delivery range is an invalid candidate, not a low-ranked one — is built into generation itself.",
+    "retrieval": "Geography becomes a first-class, differentiable part of the semantic ID rather than a hard truncation after generation.",
+    "ranking": "Set-level optimization reduces redundant near-duplicates in the candidate slate the ranker receives.",
+    "experiment": "Conditional test: first measure how many generated candidates your stack loses to post-generation geographic truncation; only if that loss is material, pilot geo-prefix semantic IDs."
+   }
+  },
+  {
+   "id": "meta-andromeda-2026",
+   "type": "industry",
+   "system": "Andromeda",
+   "title": "Meta Andromeda: Powering the Next Generation of Ads Retrieval Through Model-System Co-Design",
+   "company": "Meta",
+   "date": "2026-10-28",
+   "source_name": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/10/28/ml-applications/meta-andromeda-next-gen-ads-retrieval-gpu-co-design/",
+   "authors": [
+    "Engineering at Meta"
+   ],
+   "topics": [
+    "Retrieval",
+    "Serving & infrastructure",
+    "Targeting & eligibility"
+   ],
+   "category": "ads",
+   "summary": "Next-generation Andromeda co-designs model, system, and GPU: a Retrieval MoE scores every eligible ad at near-ranking quality, and a fused, co-located single-GPU pipeline (index matching + scoring + top-K) passes one billion ads per second per GPU server.",
+   "brief": {
+    "evidence": "First-party engineering report with company-reported production results",
+    "changed": "Retrieval becomes a mixture-of-experts model (specialized user-tower experts, MoE gating) executed as one fused GPU kernel; index matching (advertiser targeting rules), scoring, and top-K selection are co-located on a single GPU server instead of split across CPU hosts and remote accelerators.",
+    "measured": "Company-reported: over 1 billion ads/sec per GPU server — a 100× lift vs the 2024 Andromeda system — with the fused kernel above 10 billion ads/sec on a single GH200; near-ranking-level quality at ~300× fewer inference FLOPs than the 2024 model; +2.4% conversions on Facebook since 2025; network traffic reduced ~100×.",
+    "surface": "Meta personalized ads retrieval (Facebook, Instagram)",
+    "baseline": "The 2024 Meta Andromeda retrieval system",
+    "targeting": "Index matching enforces advertisers' targeting rules on-GPU at over 100 billion ads/sec, so eligibility is evaluated for the full pool rather than a pre-filtered subset.",
+    "retrieval": "The retrieval stage stops being a cheap pre-filter: every eligible ad gets a near-ranking-quality score within the same latency budget.",
+    "ranking": "Better retrieval candidates raise the ceiling for the downstream ranker; ranking/retrieval quality gap narrows sharply.",
+    "experiment": "Profile your retrieval pipeline for HBM and network bottlenecks, and test eligibility-aware scoring deeper in retrieval for selective, narrowly targeted requests."
+   }
+  },
+  {
+   "id": "arxiv-2610.33435",
+   "type": "paper",
+   "system": "PinGER",
+   "title": "PinGER: Token-Efficient Generative Retrieval with Semantic IDs",
+   "company": "Pinterest",
+   "date": "2026-10-24",
+   "updated": "2026-10-24",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2610.33435",
+   "pdf": "https://arxiv.org/pdf/2610.33435",
+   "authors": [
+    "Xinyi Li",
+    "Sujan Reddy Ale",
+    "Yi-Ping Hsu",
+    "Zelun Wang",
+    "Yilin Chen",
+    "Hanyu Li",
+    "+9 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval"
+   ],
+   "category": "search-recsys",
+   "summary": "PinGER makes semantic-ID generative retrieval token-efficient: an asymmetric attention mask keeps input histories compact (one token per item at serving), goal-conditioned generation steers output, and a wide-beam serving stack replaces nearest-neighbor search in Related Pins.",
+   "brief": {
+    "evidence": "Production deployment at Pinterest (Related Pins), author-reported online results — organic surface",
+    "changed": "Input histories interleave SID and dense tokens under an asymmetric attention mask so a fixed context window holds far more items; generation is controllable via goal conditioning, RL, and a prefix-diversity penalty; decoding is constrained to valid identifiers resolved from a host-local index.",
+    "measured": "In Related Pins, PinGER lifted saves of fresh Pins by 3.60% and overall saves by 0.62%, reduced the surface's end-to-end latency by 0.7%, and eliminated the cost of the nearest-neighbor search it replaced (author-reported).",
+    "surface": "Pinterest Related Pins — organic recommendation",
+    "baseline": "The previous nearest-neighbor (ANN) retrieval system",
+    "targeting": "Goal-conditioned outputs let one retriever steer toward different surface goals; transfer to advertiser targeting is a hypothesis.",
+    "retrieval": "Directly addresses the context-window cost of SID histories — the main scaling tax of generative retrieval — and removes the ANN stage entirely.",
+    "ranking": "No ranking claim; benefits arrive as better, fresher candidates upstream.",
+    "experiment": "Prototype SID generative retrieval with compact one-token-per-item histories on a related-items surface and measure fresh-catalog coverage and saves against the ANN baseline."
+   }
+  },
+  {
+   "id": "meta-gem-2026",
+   "type": "industry",
+   "system": "GEM",
+   "title": "Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI",
+   "company": "Meta",
+   "date": "2026-10-13",
+   "source_name": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/",
+   "authors": [
+    "Engineering at Meta"
+   ],
+   "topics": [
+    "Ranking",
+    "Foundation models",
+    "Scaling laws"
+   ],
+   "category": "ads",
+   "summary": "The 2026 generation of GEM unifies Meta's per-surface ads models into one central foundation model: the Kunlun architecture reaches 2.5× model complexity, LoopFM structured representations double intelligence transfer to downstream models, and training scaled 4× in FLOPs at doubled efficiency.",
+   "brief": {
+    "evidence": "First-party engineering report with company-reported production results",
+    "changed": "GEM moves from isolated per-domain models (Facebook, Instagram, Reels) to a single central foundation model trained across all ads surfaces and objectives, with post-training transfer (LoopFM representations, knowledge distillation, Solaris speculative precomputation) feeding the hundreds of real-time vertical models.",
+    "measured": "Company-reported: 18.9% conversion improvement and 12% ad CTR improvement across Meta's ad surfaces and objectives, plus 5.8% (Facebook), 4.1% (Instagram), and 1.6% (off-site) conversion uplift for targeted users over the past year; training FLOPs scaled 4× with end-to-end efficiency doubled to 20–25% MFU.",
+    "surface": "All Meta ads surfaces, full funnel (awareness to conversions)",
+    "baseline": "Previous GEM generation and per-domain models",
+    "targeting": "Cross-surface, cross-objective representations transfer from data-rich click tasks into data-sparse conversion tasks.",
+    "retrieval": "Not a retrieval system; its representations and soft labels are precomputed for downstream stages.",
+    "ranking": "One central model plus structured-representation transfer outperforms per-surface ranking stacks — the post-training path is the product surface.",
+    "experiment": "Precompute foundation-model representations (embeddings plus soft labels) into one vertical ranker and measure transfer gain per millisecond of added latency."
+   }
+  },
+  {
+   "id": "arxiv-2609.39327",
+   "type": "paper",
+   "system": "GEAR",
+   "title": "Generative End-to-end Ad Retrieval at Douyin",
+   "company": "ByteDance",
+   "date": "2026-09-30",
+   "updated": "2026-09-30",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2609.39327",
+   "pdf": "https://arxiv.org/pdf/2609.39327",
+   "authors": [
+    "Shaowen Zeng",
+    "Yanhua Huang",
+    "Jiacheng Sun",
+    "Jiarui Liu",
+    "Qian Dai",
+    "Zhikai Yang",
+    "+5 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Targeting & eligibility"
+   ],
+   "category": "ads",
+   "summary": "GEAR is ByteDance's end-to-end generative ad retrieval framework for Douyin Ads: BasisVQ/BasisRQ tokenization fights representation collapse, and a context-conditioned reranking head resolves item collisions — jointly optimizing tokenizer, generator, and reranker.",
+   "brief": {
+    "evidence": "Production system serving Douyin Ads (hundreds of millions of daily users), with online A/B tests reported by the authors",
+    "changed": "The tokenizer, generator, and reranker are optimized jointly end-to-end. BasisVQ re-parameterizes the codebook via an orthogonal basis for stable gradients; prefix-aware BasisRQ adds expressiveness; a context-conditioned reranking head disambiguates items that collide on identical token sequences.",
+    "measured": "The authors report substantial improvements in extensive online A/B tests on Douyin Ads; the abstract does not publish a headline percentage.",
+    "surface": "Douyin Ads retrieval",
+    "baseline": "Douyin's prior ads retrieval stack (implied by the deployment framing)",
+    "targeting": "Collision disambiguation protects retrieval precision at massive catalog scale, where distinct ads share token sequences.",
+    "retrieval": "Names the two coupled failure modes of generative retrieval at scale — tokenizer collapse under distribution shift and item collisions — and treats them as one problem.",
+    "ranking": "The integrated reranking head means generation and re-scoring are co-trained rather than pipelined.",
+    "experiment": "Audit your own semantic-ID tokenizer for collapse and collision rates under catalog churn before scaling generative retrieval further."
+   }
+  },
+  {
+   "id": "arxiv-2609.18148",
+   "type": "paper",
+   "system": "LIGE-GR",
+   "title": "LIGE-GR: A Smooth Leap from Ranking to Generative Recommendation in the LLM Era",
+   "company": "Meta",
+   "date": "2026-09-16",
+   "updated": "2026-09-20",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2609.18148",
+   "pdf": "https://arxiv.org/pdf/2609.18148",
+   "authors": [
+    "Venkat Srinivas",
+    "Chenzhang He",
+    "Sam Woodmansee",
+    "Shawn Lian",
+    "Wenjie Hu",
+    "Renjie Jiang",
+    "+60 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Ranking",
+    "Sequence modeling"
+   ],
+   "category": "search-recsys",
+   "summary": "LIGE-GR upgrades a mature pointwise ranking stack into a listwise generation-and-evaluation system instead of replacing it, and validates the approach on Instagram Reels and Facebook Video, improving time spent by 1.14% and 0.72% respectively with only modest additional inference cost.",
+   "brief": {
+    "evidence": "Production online experiment on organic surfaces (Instagram Reels, Facebook Video), reported by the authors",
+    "changed": "The existing pointwise recommender is generalized into a listwise generation system, so the stack gains sequence-level generation and listwise optimization while keeping its existing models, value functions, and serving infrastructure.",
+    "measured": "Time spent improved 1.14% on Instagram Reels and 0.72% on Facebook Video, with only modest additional inference resources (author-reported).",
+    "surface": "Short-video recommendation feeds (Instagram Reels, Facebook Video) — organic, not ads",
+    "baseline": "The incumbent production pointwise ranking system",
+    "targeting": "No direct targeting evidence; any ads use is a transfer hypothesis.",
+    "retrieval": "Shows generative, listwise candidate production can be layered onto an existing retrieval/ranking stack rather than requiring a rebuild.",
+    "ranking": "Listwise optimization over the whole slate replaces purely pointwise scoring, with gains on engagement metrics.",
+    "experiment": "Add a listwise generation head on top of one existing ads ranker for a single surface and compare slate-level value against the pointwise baseline at equal serving cost."
+   }
+  },
+  {
+   "id": "arxiv-2609.18296",
+   "type": "paper",
+   "system": "ANGLE",
+   "title": "One-Step Retrieval Framework for Real-Time Sponsored Search Ads Using Hierarchical Text Representations",
+   "company": "Tencent",
+   "date": "2026-09-16",
+   "updated": "2026-10-30",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2609.18296",
+   "pdf": "https://arxiv.org/pdf/2609.18296",
+   "authors": [
+    "Tongtong Liu",
+    "Renyu Zhang",
+    "Jiayu Ding",
+    "Hongchao Guo",
+    "Xintao Yang",
+    "He Wei",
+    "+2 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Search ads",
+    "LLM rankers"
+   ],
+   "category": "ads",
+   "summary": "Tencent's ANGLE replaces the multi-stage cascade for sponsored search with one generation-discriminative-ranking LLM over LLM-generated hierarchical text (commercial intent + ad abstract), avoiding SID memorization and generalizing to unseen ads.",
+   "brief": {
+    "evidence": "Production deployment in Tencent sponsored search at tens-of-millions scale, with online A/B results (author-reported; affiliation: Tencent Inc.)",
+    "changed": "Ads are represented as hierarchical text — a commercial-intent overview plus a fine-grained ad abstract — indexed for retrieval, and a single LLM performs retrieval, relevance, and ranking, replacing both the multi-stage cascading architecture and SID-based generation that must memorize SID-to-ad mappings.",
+    "measured": "Online: +1.81% consumption, +2.16% GMV, and +1.5% clicks. Offline it outperformed seven baselines on HR and ACR (author-reported).",
+    "surface": "Real-time sponsored search ads retrieval",
+    "baseline": "Traditional multi-stage cascading architecture; seven offline baselines",
+    "targeting": "Commercial-intent text gives an interpretable targeting/relevance representation that updates without retraining an SID codebook.",
+    "retrieval": "Text representations generalize to unseen ads — no SFT memorization of new SID mappings and lower maintenance cost.",
+    "ranking": "The LLM itself assesses commercial value instead of delegating to a small pCTR reward model.",
+    "experiment": "Represent a slice of the ad catalog as intent+abstract text and test one-step LLM retrieval against the cascade on recall of high-value candidates."
+   }
+  },
+  {
+   "id": "arxiv-2608.30255",
+   "type": "paper",
+   "system": "CAMIE",
+   "title": "CAMIE: Co-Engagement-Aware Multimodal Item Embeddings for Snap Dynamic Product Ads Retrieval",
+   "company": "Snap",
+   "date": "2026-08-31",
+   "updated": "2026-08-31",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2608.30255",
+   "pdf": "https://arxiv.org/pdf/2608.30255",
+   "authors": [
+    "Xiaodong Liu",
+    "Siman Wang",
+    "Congfei Zhang",
+    "Hsiang-wei Chao",
+    "Xiao Bai",
+    "Wen Zhang",
+    "+6 more"
+   ],
+   "topics": [
+    "Embeddings & retrieval",
+    "Retrieval",
+    "Targeting & eligibility"
+   ],
+   "category": "ads",
+   "summary": "CAMIE replaces Snap DPA's fragmented content encoders with one multimodal embedding model built on an LLM/MLLM backbone and fine-tuned on co-engaged item pairs, aligning item-to-item retrieval with the behavior that drives conversions.",
+   "brief": {
+    "evidence": "Production deployment with online A/B tests in Snap Dynamic Product Ads (author-reported)",
+    "changed": "A single co-engagement-aware multimodal embedding (shared image+text space, symmetric in-batch InfoNCE on co-engaged pairs mined from user journeys) replaces two deployed content-based I2I encoders as a drop-in.",
+    "measured": "Online: +0.390% CTR / +10.832% CVR vs the multimodal control, +18.958% CTR / +13.12% CVR vs the text control, and +0.211% CTR / +1.911% CVR on overall DPA traffic. Offline it beats the strongest commercial multimodal embedding model on Recall@10 (author-reported).",
+    "surface": "Snap Dynamic Product Ads item-to-item retrieval",
+    "baseline": "Deployed content-based I2I encoders (multimodal and text controls)",
+    "targeting": "Catalog items are represented by co-engagement behavior, not just content — a targeting-relevant signal for product ads.",
+    "retrieval": "One checkpoint serves multimodal and text-only retrieval, removing a fragmented encoder stack.",
+    "ranking": "Cleaner, behavior-aligned candidates improve what the downstream ranker and auction see.",
+    "experiment": "First Shopping retrieval test: compare co-engagement-tuned vs content-only embeddings at the same candidate budget, eligibility rules, and ranker; measure eligible recall@K by catalog age and p95 retrieval latency, then trace incremental candidates through ranking and the auction."
+   }
+  },
+  {
+   "id": "arxiv-2608.10257",
+   "type": "paper",
+   "system": "GenRec",
+   "title": "GenRec: An LLM-Backed Recommendation Ranker at Netflix",
+   "company": "Netflix",
+   "date": "2026-08-10",
+   "updated": "2026-08-21",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2608.10257",
+   "pdf": "https://arxiv.org/pdf/2608.10257",
+   "authors": [
+    "Ying Li",
+    "Shradha Sehgal",
+    "Arjun Rao",
+    "Rein Houthooft",
+    "Yaochen Zhu",
+    "Ashish Rastogi"
+   ],
+   "topics": [
+    "LLM rankers",
+    "Ranking"
+   ],
+   "category": "search-recsys",
+   "summary": "Netflix's GenRec post-trains an in-house foundation LLM into a recommendation ranker driven by verbalized user histories and context — replacing thousands of engineered features — with a cost-constrained prefill-only serving design.",
+   "brief": {
+    "evidence": "Large-scale A/B test against Netflix's production ranker (author-reported) — organic recommendation",
+    "changed": "A two-phase program: a foundation LLM adapted to Netflix's catalog and member behavior, then post-trained with ranking data, labels, and reward signals; inputs become verbalized histories and context instead of thousands of engineered features.",
+    "measured": "The authors report statistically significant offline and online gains over the production ranker while using substantially fewer Phase-2 labeled examples and input signals; the abstract reports no single headline percentage.",
+    "surface": "Netflix recommendation ranking",
+    "baseline": "The current production discriminative ranker",
+    "targeting": "No ads targeting evidence; transfer to ads ranking is a hypothesis.",
+    "retrieval": "Not a retrieval paper; relevant to the ranking stage that retrieval feeds.",
+    "ranking": "Evidence that context engineering on a shared foundation backbone can beat bespoke feature-heavy rankers under a serving budget.",
+    "experiment": "Verbalize user history for one ranking slice and A/B an LLM-backed ranker against the feature-based ranker under a fixed latency budget."
+   }
+  },
+  {
+   "id": "arxiv-2608.00938",
+   "type": "paper",
+   "system": "GRACE",
+   "title": "GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval",
+   "company": "Meta",
+   "date": "2026-08-02",
+   "updated": "2026-08-04",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2608.00938",
+   "pdf": "https://arxiv.org/pdf/2608.00938",
+   "authors": [
+    "Zhou Fang",
+    "Yuhang Huang",
+    "Ang Zhang",
+    "Yihan He",
+    "Ruichao Xiao",
+    "Chao Li",
+    "+9 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Targeting & eligibility",
+    "Serving & infrastructure"
+   ],
+   "category": "ads",
+   "summary": "GRACE is Meta's serving system for real-time ads generative retrieval: Generative Target Matching enforces advertiser targeting eligibility during semantic-ID decoding, and a decoder redesigned for the wide-beam regime cuts latency by an order of magnitude.",
+   "brief": {
+    "evidence": "Company-reported production serving system and hardware benchmarks (Meta Platforms; NVIDIA GH200)",
+    "changed": "Generative Target Matching extends catalog-valid constrained decoding with personalized filtering over SID prefixes, using bitmask and Bloom-filter matchers derived from targeting rules; the encoder-decoder decoder is rebuilt around wide-beam, short-sequence decoding (attention kernels, KV cache, beam search).",
+    "measured": "SID-level GTM raised the final ad-level target-matching pass rate from 23.55% to 40.42% over constrained decoding alone; cross-attention latency improved 68.0× and self-attention 23.4–25.8× vs the faster of FlashAttention-2/3; total decoder latency reduced 11.1× (author-reported).",
+    "surface": "Real-time ads generative retrieval serving",
+    "baseline": "Catalog-valid constrained decoding alone; FlashAttention-2/3 kernels",
+    "targeting": "Eligibility is enforced during generation — generated ads are checked against advertiser audience rules at the SID-prefix level, not filtered afterward.",
+    "retrieval": "Makes wide-beam generative retrieval fit real-time latency and GPU budgets with a lightweight encoder-decoder instead of an LLM.",
+    "ranking": "Higher eligibility pass rates mean fewer wasted candidates reaching the ranker.",
+    "experiment": "Measure your generative retriever's eligibility pass rate end-to-end; if it is low, test SID-prefix targeting matchers before generation rather than post-filtering."
+   }
+  },
+  {
+   "id": "arxiv-2602.22732",
+   "type": "paper",
+   "system": "GR4AD",
+   "title": "Generative Recommendation for Large-Scale Advertising",
+   "company": "Kuaishou",
+   "date": "2026-02-26",
+   "updated": "2026-04-02",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2602.22732",
+   "pdf": "https://arxiv.org/pdf/2602.22732",
+   "authors": [
+    "Ben Xue",
+    "Dan Liu",
+    "Lixiang Wang",
+    "Mingjie Sun",
+    "Peng Wang",
+    "Pengfei Zhang",
+    "+24 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Ranking"
+   ],
+   "category": "ads",
+   "summary": "GR4AD is a production generative recommender co-designed across tokenization (UA-SID), decoding (LazyAR), value-aware learning (VSL + RSPO), and serving (dynamic beam), fully deployed in Kuaishou's advertising system.",
+   "brief": {
+    "evidence": "Fully deployed production system at Kuaishou (400M+ users) with large-scale online A/B tests (author-reported); arXiv comment notes the paper is under review",
+    "changed": "A generative recommender designed for advertising rather than adapted from LLM recipes: UA-SID tokenization captures business information, LazyAR relaxes layer-wise decoding dependencies for cheap multi-candidate generation, VSL and ranking-guided RSPO align training with business value, and dynamic beam serving adapts beam width to level and load.",
+    "measured": "Up to +4.2% ad revenue over the existing DLRM-based stack in large-scale online A/B tests, with gains from both model scaling and inference-time scaling (author-reported).",
+    "surface": "Kuaishou advertising recommendation (generative retrieval and ranking)",
+    "baseline": "The existing DLRM-based production stack",
+    "targeting": "UA-SID encodes complicated business information directly into the tokens the generator emits.",
+    "retrieval": "Shows generative retrieval can run in real time at ads scale under a fixed serving budget, with beam width as a load-aware control.",
+    "ranking": "Ranking-guided, list-wise RL (RSPO) optimizes value-based rewards under list-level metrics for continual online updates.",
+    "experiment": "Pilot generative retrieval with business-aware semantic IDs on one ads surface, with dynamic beam width as the load-shedding knob, against the DLRM baseline."
+   }
+  },
+  {
+   "id": "arxiv-2601.20083",
+   "type": "paper",
+   "system": "LLaTTE",
+   "title": "LLaTTE: Scaling Laws for Multi-Stage Sequence Modeling in Large-Scale Ads Recommendation",
+   "company": "Meta",
+   "date": "2026-01-27",
+   "updated": "2026-01-27",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2601.20083",
+   "pdf": "https://arxiv.org/pdf/2601.20083",
+   "authors": [
+    "Lee Xiong",
+    "Zhirong Chen",
+    "Rahul Mayuranath",
+    "Shangran Qiu",
+    "Arda Ozdemir",
+    "Lu Li",
+    "+14 more"
+   ],
+   "topics": [
+    "Sequence modeling",
+    "Scaling laws",
+    "Ranking"
+   ],
+   "category": "ads",
+   "summary": "LLaTTE shows sequence modeling for ads recommendation follows LLM-like power-law scaling — with semantic features as the prerequisite that bends the curve — and realizes the gains under latency limits via an asynchronous upstream user model, Meta's largest.",
+   "brief": {
+    "evidence": "Production deployment at Meta with systematic scaling experiments (author-reported)",
+    "changed": "An LLM-style latent transformer architecture for temporal-event sequence modeling, plus a two-stage design that offloads heavy long-context computation to an asynchronous upstream user model whose improvements transfer predictably to downstream ranking.",
+    "measured": "Deployed as the largest user model at Meta, the framework drives a 4.3% conversion uplift on Facebook Feed and Reels with minimal serving overhead; scaling follows predictable power laws, and semantic features are a prerequisite for scaling (author-reported).",
+    "surface": "Large-scale ads recommendation user modeling (uplift measured on Facebook Feed and Reels)",
+    "baseline": "Prior production sequence-modeling stack",
+    "targeting": "Long-context user understanding is computed once, upstream, and shared — a targeting-relevant representation for every downstream surface.",
+    "retrieval": "Upstream user representations are reusable across retrieval and ranking stages.",
+    "ranking": "Upstream improvements transfer predictably to downstream ranking tasks, making compute allocation plannable.",
+    "experiment": "Fit a scaling curve for your sequence model (quality vs context length and depth) before committing compute, and test an async upstream user model whose embeddings feed the online ranker."
+   }
+  }
+ ]
+}
