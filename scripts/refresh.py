@@ -30,7 +30,15 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Los_Angeles")
+
+
+def pacific_today():
+    """All site dates are Pacific dates, regardless of the runner's timezone."""
+    return datetime.now(PACIFIC).date()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -285,7 +293,7 @@ def refresh_citations(today):
 
 
 def main():
-    today = date.today()
+    today = pacific_today()
     ok_research = refresh_research(today)
     ok_citations = refresh_citations(today)
     print(f"Done. research={'ok' if ok_research else 'FAILED (old data kept)'}, "
