@@ -1,6 +1,181 @@
 {
  "items": [
   {
+   "id": "arxiv-2611.40614",
+   "type": "paper",
+   "system": "MS-AGG",
+   "title": "MS-AGG: Learning to Aggregate Tandem Mass Spectrometry Annotation Scores and Features for Improved Molecular Retrieval",
+   "company": "Academic / other",
+   "date": "2026-11-30",
+   "updated": "2026-11-30",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.40614",
+   "pdf": "https://arxiv.org/pdf/2611.40614",
+   "authors": [
+    "Yinkai Wang",
+    "Yan Zhou Chen",
+    "Soha Hassoun"
+   ],
+   "topics": [
+    "Retrieval",
+    "Ranking",
+    "Targeting & eligibility"
+   ],
+   "category": "ads",
+   "summary": "Identifying molecular structures from tandem mass spectra remains a central challenge in untargeted metabolomics. Computational annotation methods use different representations and sources of information to rank candidate molecular structures, creating opportunities to improve retrieval by combining their predictions. However, existing aggregation approaches typically rely on fixed rules for combining annotation scores and do not fully exploit additional information about candidate structures. Learned aggregation offers a way to optimize how these signals are combined for molecular retrieval. ",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Identifying molecular structures from tandem mass spectra remains a central challenge in untargeted metabolomics.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.39033",
+   "type": "paper",
+   "system": "Neuro-Symbolic Reasoning for Electronics",
+   "title": "Neuro-Symbolic Reasoning for Electronics Supply Chain Knowledge Graphs",
+   "company": "Academic / other",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.39033",
+   "pdf": "https://arxiv.org/pdf/2611.39033",
+   "authors": [
+    "Fatemeh Elhambakhsh",
+    "Arquimedes Canedo",
+    "Arun Ramamurthy",
+    "Hyunjee Jin",
+    "Aleksandar Bradic",
+    "Hyunwoong Ko"
+   ],
+   "topics": [
+    "Ranking",
+    "Targeting & eligibility",
+    "LLM rankers"
+   ],
+   "category": "ads",
+   "summary": "Electronics procurement asks whether a part will be in stock, whether an offer will keep an active lifecycle status and whether searches for a part will exceed a threshold in the coming weeks. The relevant data are large tables of part searches and offer listings, observed sparsely, in which most states persist between observations. We construct a temporal property graph of component availability from 632 million search records, with billions of versioned offer states and daily search edges, and read it as thresholded temporal atoms: a stock or lifecycle state of a part or offer on a target da",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Electronics procurement asks whether a part will be in stock, whether an offer will keep an active lifecycle status and whether searches for a part will exceed a threshold in the coming weeks.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.38717",
+   "type": "paper",
+   "system": "A Spectral Perspective on Catastrophic F",
+   "title": "A Spectral Perspective on Catastrophic Forgetting",
+   "company": "Academic / other",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.38717",
+   "pdf": "https://arxiv.org/pdf/2611.38717",
+   "authors": [
+    "Mahdi Kallel",
+    "Nour Jamoussi",
+    "Johannes Tölle",
+    "Marios Kountouris",
+    "Carlo D'Eramo"
+   ],
+   "topics": [
+    "Ranking",
+    "Sequence modeling"
+   ],
+   "category": "ads",
+   "summary": "Neural networks trained on a sequence of tasks can learn each new one well, yet their performance often drops on previously learned tasks. This phenomenon, known as catastrophic forgetting, has been studied extensively, but it remains unclear where earlier learning is stored in a network's weight matrices and why later training disrupts it. To locate this interference in the weights, we use the Marchenko-Pastur law from random matrix theory to establish a reference range for the singular values of each weight matrix. We call the directions whose singular values lie outside this range the spect",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Neural networks trained on a sequence of tasks can learn each new one well, yet their performance often drops on previously learned tasks.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.39145",
+   "type": "paper",
+   "system": "Towards Explainability with a Multi-Bran",
+   "title": "Towards Explainability with a Multi-Branch Gated and Cross-Attention Hybrid Rating Predictor Recommender System",
+   "company": "Academic / other",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.39145",
+   "pdf": "https://arxiv.org/pdf/2611.39145",
+   "authors": [
+    "Sina Heydari",
+    "Amirreza Abbasi",
+    "Mohsen Hooshmand",
+    "Amirhossein Dadashzadeh Taromi"
+   ],
+   "topics": [
+    "Ranking"
+   ],
+   "category": "search-recsys",
+   "summary": "While recommender systems that combine collaborative embeddings with side features have achieved strong results on rating prediction, there remains a gap in improving prediction accuracy and robustness to sparse rating matrices, along with a need to explain how much each source contributes to a given prediction. To address these challenges, we propose a two-stage approach evaluated on MovieLens 100K and 1M. In the first stage, a Collaborative Attention Autoencoder (CAAE) learns user and movie embeddings. In the second stage, a predictor builds four interaction branches from these embeddings an",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "While recommender systems that combine collaborative embeddings with side features have achieved strong results on rating prediction, there remains a gap in improving prediction accuracy and robustness to sparse rating matrices, along with a need to explain how much each source contributes to a given prediction.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2611.38868",
+   "type": "paper",
+   "system": "GraphCodeBERT for Cross-Language Code Cl",
+   "title": "GraphCodeBERT for Cross-Language Code Clone Retrieval through Data-Flow Alignment and Hard-Negative Mining",
+   "company": "Academic / other",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2611.38868",
+   "pdf": "https://arxiv.org/pdf/2611.38868",
+   "authors": [
+    "Qiong Liu"
+   ],
+   "topics": [
+    "Retrieval",
+    "Ranking"
+   ],
+   "category": "search-recsys",
+   "summary": "This paper proposes a GraphCodeBERT adaptation that combines soft data flow alignment with reliability filtered hard negative mining. The alignment component compares variable dependency representations across paired implementations without requiring identical identifiers or graph topology. The mining component excludes known equivalent solutions, retains a mixture of random and challenging candidates, and gradually increases negative difficulty. A reproducible evaluation design separates programming tasks across training, validation, and testing and covers six directed retrieval settings invo",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "This paper proposes a GraphCodeBERT adaptation that combines soft data flow alignment with reliability filtered hard negative mining.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
    "id": "arxiv-2611.34068",
    "type": "paper",
    "system": "Budget, Readout or Reasoning? Where Smal",

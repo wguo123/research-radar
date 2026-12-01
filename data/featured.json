@@ -11,6 +11,12 @@
    "itemId": "arxiv-2611.34068",
    "carryForward": false,
    "rationale": "Selected by the weekly refresh as the most relevant new paper (Academic / other, arXiv, 2026-11-25): Ad platforms and marketplaces show bidders a bid landscape, the estimated chance of winning at each candidate bid, and increasingly let agents built on reasoning language models choose the bid. We give six open reasoning"
+  },
+  {
+   "date": "2026-11-30",
+   "itemId": "arxiv-2611.39033",
+   "carryForward": false,
+   "rationale": "Selected by the weekly refresh as the most relevant new paper (Academic / other, arXiv, 2026-11-28): Electronics procurement asks whether a part will be in stock, whether an offer will keep an active lifecycle status and whether searches for a part will exceed a threshold in the coming weeks. The relevant data are large"
   }
  ]
 }
