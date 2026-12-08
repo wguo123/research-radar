@@ -1,6 +1,184 @@
 {
  "items": [
   {
+   "id": "arxiv-2612.09130",
+   "type": "paper",
+   "system": "From four electrodes to minutes-ahead fo",
+   "title": "From four electrodes to minutes-ahead forecasts: streaming, transferable and personal EEG models",
+   "company": "Academic / other",
+   "date": "2026-12-05",
+   "updated": "2026-12-05",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.09130",
+   "pdf": "https://arxiv.org/pdf/2612.09130",
+   "authors": [
+    "Jesse Rong",
+    "Chen Sun"
+   ],
+   "topics": [
+    "Ranking"
+   ],
+   "category": "ads",
+   "summary": "We describe the winning solution of Track 3 (sleep onset) of the EEG/EMG Foundation Challenge 2026. From a stream of 5-second windows recorded at home with a four-electrode consumer headband, a model must state, at every window, how many seconds remain until the first epoch of N2 sleep. The score is a range-weighted mean absolute error that counts errors close to sleep onset up to ten times more than errors far from it. Our system is a streaming mixture of 74 compact causal networks in six families that read the same EEG through complementary views: raw waveforms, spectrograms and inter-electr",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "We describe the winning solution of Track 3 (sleep onset) of the EEG/EMG Foundation Challenge 2026.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.07840",
+   "type": "paper",
+   "system": "LLM-Enhanced Multi-Hypergraph Diffusion ",
+   "title": "LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation",
+   "company": "Academic / other",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.07840",
+   "pdf": "https://arxiv.org/pdf/2612.07840",
+   "authors": [
+    "Haobing Liu",
+    "Haishuo Han",
+    "Yanmin Zhu",
+    "Yanwei Yu",
+    "Ruobing Jiang",
+    "Nannan Xu"
+   ],
+   "topics": [
+    "LLM rankers"
+   ],
+   "category": "search-recsys",
+   "summary": "Web API recommendation aims to identify APIs that satisfy mashup requirements, thereby improving service discovery and composition efficiency. However, achieving accurate API recommendation still faces three main limitations: a semantic gap exists between the outputs of LLMs and the inputs of recommenders; substitutable and complementary relationships are generally not jointly modeled; and repeated message passing may accumulate noisy information (e.g., from description errors and inconsistent terminology) and reduce representation quality. To address these limitations, we propose LeadRec, an ",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Web API recommendation aims to identify APIs that satisfy mashup requirements, thereby improving service discovery and composition efficiency.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.07775",
+   "type": "paper",
+   "system": "BAD",
+   "title": "BAD: Backtracking Autoregressive Decoding in Generative Recommendation",
+   "company": "Academic / other",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.07775",
+   "pdf": "https://arxiv.org/pdf/2612.07775",
+   "authors": [
+    "Zhe Li",
+    "Weiqin Yang",
+    "Bohao Wang",
+    "Haibo Xing",
+    "Tongya Zheng",
+    "Zulong Chen",
+    "+2 more"
+   ],
+   "topics": [
+    "Sequence modeling",
+    "Targeting & eligibility"
+   ],
+   "category": "search-recsys",
+   "summary": "Generative recommendation (GR) represents each item as a sequence of discrete tokens and autoregressively generates the target item token by token. However, because standard autoregressive decoding is strictly forward-only, once an incorrect token is selected, the generation is irreversibly trapped in an erroneous branch, rendering the target item permanently unreachable. Notably, our empirical analysis reveals that over 80\\% of samples already go astray at the first token. While equipping decoding with a backtracking mechanism to step back from erroneous tokens is an intuitive remedy, realizi",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Generative recommendation (GR) represents each item as a sequence of discrete tokens and autoregressively generates the target item token by token.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.07762",
+   "type": "paper",
+   "system": "Vision-Language Identity Reranking for T",
+   "title": "Vision-Language Identity Reranking for Text-to-Image Person Retrieval",
+   "company": "Academic / other",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.07762",
+   "pdf": "https://arxiv.org/pdf/2612.07762",
+   "authors": [
+    "Jiayi Ni",
+    "Zac Wang",
+    "Cheng-Yen Yang",
+    "Sujit Biswas",
+    "Zheng Liu",
+    "Roopa Prabhu"
+   ],
+   "topics": [
+    "Retrieval",
+    "Ranking"
+   ],
+   "category": "search-recsys",
+   "summary": "Text-to-image person retrieval (TIPR) searches a gallery for every image of a person described in natural language. A description is written from a single image, so other views of the person may hide some described attributes. Most rerankers, including recent ones built on vision-language models (VLMs), score each candidate independently and can rank such views below look-alikes. Even for a fine-tuned VLM reranker, an oracle that gives every view of the described person its best-matching view's score raises mAP by 10.7-16.1 points. To address this problem, we propose Vision-Language Identity R",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Text-to-image person retrieval (TIPR) searches a gallery for every image of a person described in natural language.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.07565",
+   "type": "paper",
+   "system": "Exact test-trial copies in motor-imagery",
+   "title": "Exact test-trial copies in motor-imagery EEG benchmarks: controlled effects on scores and decoder rankings, and a separate-run test of model selection",
+   "company": "Academic / other",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.07565",
+   "pdf": "https://arxiv.org/pdf/2612.07565",
+   "authors": [
+    "Ali Amini",
+    "Ali Beikmohammadi",
+    "Ali Motie Nasrabadi",
+    "Robertas Damaševičius"
+   ],
+   "topics": [
+    "Ranking",
+    "Sequence modeling"
+   ],
+   "category": "search-recsys",
+   "summary": "Exact copies of test trials in training data can inflate electroencephalography (EEG) decoding accuracy, distort decoder rankings and alter model selection. We investigated these consequences using four public motor-imagery datasets and five decoder architectures. Fixed-support identity swaps showed that, relative to a matched partner-trial copy, a trial's own copy increased its mean correct-class probability in every participant at the final-epoch or deterministic linear read-out, with mean effects ranging from 1.18 to 34.20 probability points on the respective pipelines' scales. On matched L",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Exact copies of test trials in training data can inflate electroencephalography (EEG) decoding accuracy, distort decoder rankings and alter model selection.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
    "id": "arxiv-2611.40614",
    "type": "paper",
    "system": "MS-AGG",

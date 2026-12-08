@@ -17,6 +17,12 @@
    "itemId": "arxiv-2611.39033",
    "carryForward": false,
    "rationale": "Selected by the weekly refresh as the most relevant new paper (Academic / other, arXiv, 2026-11-28): Electronics procurement asks whether a part will be in stock, whether an offer will keep an active lifecycle status and whether searches for a part will exceed a threshold in the coming weeks. The relevant data are large"
+  },
+  {
+   "date": "2026-12-07",
+   "itemId": "arxiv-2612.09130",
+   "carryForward": false,
+   "rationale": "Selected by the weekly refresh as the most relevant new paper (Academic / other, arXiv, 2026-12-05): We describe the winning solution of Track 3 (sleep onset) of the EEG/EMG Foundation Challenge 2026. From a stream of 5-second windows recorded at home with a four-electrode consumer headband, a model must state, at every"
   }
  ]
 }
