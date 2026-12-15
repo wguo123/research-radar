@@ -1,8 +1,8 @@
 {
  "meta": {
-  "windowStart": "2023-12-08",
-  "windowEnd": "2026-12-07",
-  "snapshotDate": "2026-12-07",
+  "windowStart": "2023-12-16",
+  "windowEnd": "2026-12-15",
+  "snapshotDate": "2026-12-15",
   "snapshotStatus": "ok",
   "methodology": "Discovery: the verified starter-source set for this site (arXiv API title-match verification plus first-party engineering blogs), restricted to papers published inside the rolling three-calendar-year window. Selection: production or production-oriented work on ads targeting, retrieval, and ranking, plus clearly transferable search and organic-recommendation work, ranked by cumulative OpenAlex citation counts. Coverage limits: OpenAlex indexes arXiv preprints with a lag and merges versions; very recent papers may show zero or missing counts, and engineering reports without an OpenAlex record are excluded here and remain discoverable under Industry systems."
  },
@@ -64,7 +64,7 @@
    "date": "2026-08-31",
    "category": "ads",
    "url": "https://arxiv.org/abs/2608.30255",
-   "citations": 0,
+   "citations": 1,
    "openalex": "https://openalex.org/W7204929873"
   },
   {
