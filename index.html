@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Radar — What's next in ads ML?</title>
-<meta name="description" content="Research Radar tracks LLMs and generative methods in ads targeting, retrieval, and ranking, plus adjacent search and organic recommendation work.">
+<meta name="description" content="Research Radar tracks LLMs and generative methods in ads targeting, retrieval, and ranking, plus adjacent search and organic recommendation work. Each item says why it is interesting, what is innovative, and how it maps to targeting, retrieval, ranking, or end-to-end system design.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -17,6 +17,8 @@
   --bg:#faf7ef; --card:#ffffff; --ink:#17351f; --ink-dim:#4c5b4f;
   --green:#14532d; --green-deep:#0e3a1f; --pale:#e3eedd; --pale-2:#eef4e6;
   --border:#ddd8c6; --lime:#b2f24a; --radius:12px;
+  --amber-bg:#fdeec9; --amber-ink:#6b4e00;
+  --weak-bg:#eceae2; --weak-ink:#6d6a5e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--green)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
 header.site{position:sticky;top:0;z-index:40;background:rgba(250,247,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
 header.site .wrap{display:flex;align-items:center;gap:14px;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
@@ -38,10 +40,10 @@ button.active .saved-count{background:#fff;color:var(--green)}
 .hero{padding:30px 0 8px}
 .review-date{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);font-weight:700}
 h1{font-size:clamp(30px,5.2vw,46px);line-height:1.08;margin:6px 0 8px;font-weight:900;overflow-wrap:break-word}
-.hero p{max-width:720px;color:var(--ink-dim);font-size:17px;margin:0}
+.hero p{max-width:760px;color:var(--ink-dim);font-size:17px;margin:0}
 section{padding:26px 0 6px}
 h2{font-size:24px;font-weight:900;margin:0 0 4px}
-.section-sub{color:var(--ink-dim);margin:0 0 14px;max-width:760px}
+.section-sub{color:var(--ink-dim);margin:0 0 14px;max-width:820px}
 .featured-panel{background:var(--green-deep);color:#f2f7ec;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;margin-top:18px}
 .featured-panel .kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);font-weight:700}
 .featured-panel h3{font-size:clamp(20px,3vw,27px);line-height:1.2;margin:8px 0 10px;font-weight:900;overflow-wrap:break-word}
@@ -64,15 +66,28 @@ h2{font-size:24px;font-weight:900;margin:0 0 4px}
 .chip{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--pale-2);color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
 .chip-label{font-size:13px;color:var(--ink-dim);font-weight:700;margin-top:10px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
-.card h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:700;overflow-wrap:break-word}
-.card .summary{color:var(--ink-dim);margin:0}
+/* Tile grid: multiple tiles per row, one column on phones. */
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column}
+.card h3{font-size:17px;line-height:1.3;margin:0 0 8px;font-weight:700;overflow-wrap:break-word}
+.card .summary{color:var(--ink-dim);margin:0;font-size:14px}
+.card .btn-row{margin-top:auto;padding-top:14px}
 .meta-line{font-size:13px;color:var(--ink-dim);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
 .pill{font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:2px 8px;background:var(--pale);color:var(--green-deep);text-transform:uppercase}
-.pill.ads{background:#fdeec9;color:#6b4e00}
+.pill.ads{background:var(--amber-bg);color:var(--amber-ink)}
 .pill.industry{background:#e2e8f5;color:#27355c}
+.pill.stage{background:var(--green);color:#fff}
+.pill.fit-direct{background:var(--pale);color:var(--green-deep)}
+.pill.fit-adjacent{background:var(--amber-bg);color:var(--amber-ink)}
+.pill.fit-weak{background:var(--weak-bg);color:var(--weak-ink)}
+.pill.pending{background:var(--weak-bg);color:var(--weak-ink);text-transform:none;letter-spacing:0}
 .company-badge{font-size:12px;font-weight:700;color:var(--green);background:var(--pale-2);border:1px solid var(--border);border-radius:6px;padding:1px 7px}
 .topic-tags{font-size:12px;color:var(--ink-dim)}
+.ed{margin:0 0 10px}
+.ed h4{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin:0 0 3px}
+.ed p{margin:0;font-size:14px;color:#2c4231}
+.ed ul{margin:0;padding-left:18px;font-size:14px;color:#2c4231}
+.ed li{margin:2px 0}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:14px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
 th{background:var(--pale-2);font-size:13px;letter-spacing:.02em}
@@ -85,8 +100,9 @@ dialog::backdrop{background:rgba(14,40,22,.5)}
 .brief-body h3{font-size:21px;line-height:1.25;margin:4px 0 10px;overflow-wrap:break-word}
 .brief-body h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:16px 0 4px}
 .brief-body p{margin:0;color:#2c4231}
+.brief-body ul{margin:0;padding-left:20px;color:#2c4231}
 .brief-close{position:sticky;top:0;float:right;margin:12px 12px 0 0}
-.empty{color:var(--ink-dim);background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+.empty{color:var(--ink-dim);background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);padding:18px;text-align:center;grid-column:1/-1}
 footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;color:var(--ink-dim);font-size:13px}
 .history-item{border-left:3px solid var(--green);padding:2px 0 2px 14px;margin-bottom:14px}
 .history-item .date{font-weight:700;font-size:13px;color:var(--green)}
@@ -95,6 +111,9 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
   .featured-panel .why{border-left:none;border-top:1px solid rgba(255,255,255,.25);padding-left:0;padding-top:14px}
   table{font-size:13px}
   th,td{padding:8px}
+}
+@media (max-width:400px){
+  .tile-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -115,17 +134,17 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
   <div class="hero">
     <div class="review-date">Last successful research review: <span id="reviewDate">—</span></div>
     <h1>What's next in ads ML?</h1>
-    <p>Research Radar tracks LLMs and generative methods in ads targeting, retrieval, and ranking — and also covers adjacent search and organic recommendation work, with a note on what each development could mean for an ads team.</p>
+    <p>Research Radar tracks LLMs and generative methods in ads targeting, retrieval, and ranking — and also covers adjacent search and organic recommendation work. Every tile says why the paper is interesting, what is innovative, and how it maps to targeting, retrieval, ranking, or end-to-end system design.</p>
   </div>
 
   <div id="featuredSlot"></div>
 
   <section id="feed" aria-labelledby="feed-h">
     <h2 id="feed-h">Research feed</h2>
-    <p class="section-sub">Papers and first-party industry reports, newest first. Open a brief for what changed, what was measured, and what it could mean for targeting, retrieval, and ranking.</p>
+    <p class="section-sub">Papers and first-party industry reports, newest first. Tiles are editorially annotated: why it is interesting, the innovative points, and the ads relevance. Items the weekly refresh added but no editor has reviewed yet are labelled as such. Open a brief for what changed and what was measured.</p>
     <div class="controls">
       <div class="row">
-        <input type="search" id="q" placeholder="Search titles, systems, companies… (try TikTok, Snapchat, Taobao)" aria-label="Search the feed">
+        <input type="search" id="q" placeholder="Search titles, systems, companies, editorial notes… (try TikTok, Snapchat, Taobao)" aria-label="Search the feed">
         <select id="companyFilter" aria-label="Company filter"><option value="">All companies</option></select>
         <select id="typeFilter" aria-label="Source type filter">
           <option value="">All source types</option><option value="paper">Papers</option><option value="industry">Industry reports</option>
@@ -135,7 +154,7 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
       <div class="chip-label" id="topicLabel">Topics (multi-select — an item matches if it has any selected topic):</div>
       <div class="chips" id="topicChips" role="group" aria-labelledby="topicLabel"></div>
     </div>
-    <div id="feedList"></div>
+    <div id="feedList" class="tile-grid"></div>
   </section>
 
   <section id="industry" aria-labelledby="industry-h">
@@ -170,11 +189,11 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
     <h3 style="margin:14px 0 10px">Featured history</h3>
     <div id="featuredHistory"></div>
     <h3 style="margin:20px 0 10px">All papers</h3>
-    <div id="archiveList"></div>
+    <div id="archiveList" class="tile-grid"></div>
   </section>
 
   <footer>
-    Sources are public primary sources only: arXiv records verified by title match against the arXiv API, and first-party engineering blogs. Citation counts come from OpenAlex. The feed refreshes weekly; saved items live only in your browser (localStorage).
+    Sources are public primary sources only: arXiv records verified by title match against the arXiv API, and first-party engineering blogs. Citation counts come from OpenAlex. Editorial tile notes are written during human review; auto-added items without a note say so rather than inventing one. The feed refreshes weekly; saved items live only in your browser (localStorage).
   </footer>
 </main>
 
@@ -221,7 +240,7 @@ const PROPOSED_TESTS = [
  "<strong>3. TS-GEAR geo-semantic IDs — conditional.</strong> Adopt geo-prefix semantic IDs only if geographic constraints are causing material candidate loss in your stack; measure the post-generation truncation loss first."
 ];
 
-let ITEMS = [], BY_ID = {}, CITED = null, FEATURED_HIST = [], META = {};
+let ITEMS = [], BY_ID = {}, EDITORIAL = {}, CITED = null, FEATURED_HIST = [], META = {};
 let saved = new Set(JSON.parse(localStorage.getItem("research-radar-saved-v1") || "[]"));
 let savedOnly = false, citedCat = "", lastFocus = null;
 const topicSel = new Set();
@@ -237,6 +256,26 @@ function syncSavedUI(){
 }
 function saveBtn(id){ return `<button class="save-btn" type="button" data-id="${esc(id)}" aria-pressed="${saved.has(id)}">${saved.has(id) ? "Saved ✓" : "Save"}</button>`; }
 
+const FIT_LABEL = { direct:"Direct ads fit", adjacent:"Adjacent", weak:"Weak fit" };
+function editorialHTML(it){
+  const ed = EDITORIAL[it.id];
+  if(!ed){
+    // Honest fallback for future auto-added items: no editorial text is
+    // fabricated in JS; show a short abstract snippet and say review is pending.
+    const snippet = (it.summary || "").slice(0, 280);
+    return `<div class="meta-line"><span class="pill pending">Auto-added · editorial note pending</span></div>
+      <p class="summary">${esc(snippet)}${(it.summary || "").length > 280 ? "…" : ""}</p>`;
+  }
+  const bullets = (ed.innovation || []).map(b => `<li>${esc(b)}</li>`).join("");
+  return `<div class="meta-line">
+      <span class="pill stage">${esc(ed.stage)}</span>
+      <span class="pill fit-${esc(ed.fit)}">${esc(FIT_LABEL[ed.fit] || ed.fit)}</span>
+    </div>
+    <div class="ed"><h4>Why it's interesting</h4><p>${esc(ed.why)}</p></div>
+    ${bullets ? `<div class="ed"><h4>Innovation</h4><ul>${bullets}</ul></div>` : ""}
+    <div class="ed"><h4>Ads relevance</h4><p>${esc(ed.relevance)}</p></div>`;
+}
+
 function cardHTML(it){
   const pills = [
     it.type === "industry" ? `<span class="pill industry">Industry report</span>` : `<span class="pill">Paper</span>`,
@@ -245,7 +284,7 @@ function cardHTML(it){
   return `<article class="card">
     <div class="meta-line">${pills}<span class="company-badge">${esc(it.company)}</span><span>${esc(it.source_name)} · ${fmtDate(it.date)}</span></div>
     <h3>${esc(it.title)}</h3>
-    <p class="summary">${esc(it.summary)}</p>
+    ${editorialHTML(it)}
     <div class="meta-line" style="margin-top:8px"><span class="topic-tags">${it.topics.map(esc).join(" · ")}</span></div>
     <div class="btn-row">
       <button class="btn small brief-btn" type="button" data-id="${esc(it.id)}">Read brief</button>
@@ -256,7 +295,9 @@ function cardHTML(it){
 
 function matchesSearch(it, q){
   if(!q) return true;
-  const hay = (it.title + " " + it.system + " " + it.company + " " + it.topics.join(" ") + " " + it.summary).toLowerCase();
+  const ed = EDITORIAL[it.id] || {};
+  const hay = (it.title + " " + it.system + " " + it.company + " " + it.topics.join(" ") + " " + it.summary + " " +
+    (ed.stage || "") + " " + (ed.why || "") + " " + (ed.innovation || []).join(" ") + " " + (ed.relevance || "")).toLowerCase();
   if(hay.includes(q)) return true;
   const target = ALIASES[q];
   return target ? it.company === target : false;
@@ -280,17 +321,18 @@ function renderFeatured(){
   const slot = $("#featuredSlot");
   if(!cur || !BY_ID[cur.itemId]){ slot.innerHTML = ""; return; }
   const it = BY_ID[cur.itemId];
+  const ed = EDITORIAL[it.id];
   slot.innerHTML = `<div class="featured-panel" role="region" aria-label="Featured paper">
     <div>
       <div class="kicker">★ Featured paper · ${fmtDate(cur.date)}</div>
       <h3>${esc(it.title)}</h3>
-      <p>${esc(it.summary)}</p>
+      <p>${esc(ed ? ed.why : it.summary)}</p>
       <div class="btn-row">
         <button class="btn light small brief-btn" type="button" data-id="${esc(it.id)}">Read brief</button>
         ${saveBtn(it.id)}
         <a class="btn small" style="background:transparent;border-color:#bcd6ba;color:#eaf4e6" href="${esc(it.url)}" target="_blank" rel="noopener">Original source</a>
       </div>
-      <div class="meta-line" style="color:#bcd6ba">${esc(it.company)} · ${esc(it.source_name)} · ${fmtDate(it.date)}</div>
+      <div class="meta-line" style="color:#bcd6ba">${esc(it.company)} · ${esc(it.source_name)} · ${fmtDate(it.date)}${ed ? " · " + esc(ed.stage) + " · " + esc(FIT_LABEL[ed.fit] || ed.fit) : ""}</div>
     </div>
     <div class="why"><h4>Why it's worth reading</h4><p>${esc(cur.rationale)}</p></div>
   </div>`;
@@ -338,10 +380,19 @@ function openBrief(id, opener){
   const it = BY_ID[id]; if(!it) return;
   lastFocus = opener || document.activeElement;
   const b = it.brief || {};
+  const ed = EDITORIAL[it.id];
   const row = (label, val) => val ? `<h4>${label}</h4><p>${esc(val)}</p>` : "";
+  const edHTML = ed ? `
+    <div class="meta-line"><span class="pill stage">${esc(ed.stage)}</span><span class="pill fit-${esc(ed.fit)}">${esc(FIT_LABEL[ed.fit] || ed.fit)}</span></div>
+    ${row("Why it's interesting", ed.why)}
+    ${(ed.innovation || []).length ? `<h4>Innovation</h4><ul>${ed.innovation.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${row("Ads relevance", ed.relevance)}` :
+    `<div class="meta-line"><span class="pill pending">Auto-added · editorial note pending</span></div>`;
   $("#briefBody").innerHTML = `
     <div class="meta-line"><span class="pill">${it.type === "industry" ? "Industry report" : "Paper"}</span><span class="company-badge">${esc(it.company)}</span><span>${esc(it.source_name)} · ${fmtDate(it.date)}</span></div>
     <h3 id="briefTitle">${esc(it.title)}</h3>
+    ${edHTML}
+    <h4>Summary</h4>
     <p style="color:var(--ink-dim)">${esc(it.summary)}</p>
     ${row("Evidence type", b.evidence)}
     ${row("What changed", b.changed)}
@@ -396,10 +447,12 @@ document.querySelectorAll(".cited-chip").forEach(ch => ch.addEventListener("clic
 async function loadJSON(path){ const r = await fetch(path); if(!r.ok) throw new Error(path); return r.json(); }
 (async () => {
   try{
-    const [itemsD, citedD, featD, metaD] = await Promise.all([
+    const [itemsD, citedD, featD, metaD, edD] = await Promise.all([
       loadJSON("data/items.json"), loadJSON("data/cited.json"),
-      loadJSON("data/featured.json"), loadJSON("data/meta.json")]);
+      loadJSON("data/featured.json"), loadJSON("data/meta.json"),
+      loadJSON("data/editorial.json").catch(() => ({items:{}}))]);
     ITEMS = itemsD.items; BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+    EDITORIAL = edD.items || {};
     CITED = citedD; FEATURED_HIST = featD.history || []; META = metaD;
     $("#reviewDate").textContent = META.lastResearchReview ? fmtDate(META.lastResearchReview) : "—";
     const companies = [...new Set(ITEMS.map(i => i.company))].sort();
