@@ -111,6 +111,30 @@ dialog::backdrop{background:rgba(14,40,22,.5)}
 footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;color:var(--ink-dim);font-size:13px}
 .history-item{border-left:3px solid var(--green);padding:2px 0 2px 14px;margin-bottom:14px}
 .history-item .date{font-weight:700;font-size:13px;color:var(--green)}
+
+/* Industry ads stacks */
+.stack-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.stack-tab{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--border);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.stack-tab[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.stack-summary{font-size:16px;color:#2c4231;max-width:860px;margin:0 0 6px}
+.stack-surfaces{font-size:13px;color:var(--ink-dim);margin:0 0 14px}
+.stack-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:16px 0 8px}
+.flow-box{flex:1 1 118px;min-width:118px;border:1.5px solid var(--border);border-radius:10px;padding:9px 10px;background:var(--card)}
+.flow-box .flow-stage{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim)}
+.flow-box .flow-name{font-size:13px;font-weight:700;line-height:1.3;margin-top:3px;overflow-wrap:break-word}
+.flow-box.ev-disclosed{background:var(--pale-2);border-color:var(--green)}
+.flow-box.ev-paper{background:#eef2fb;border-color:#7d94c4}
+.flow-box.ev-undisclosed{background:#f4f2ea;border-style:dashed;color:var(--ink-dim)}
+.flow-arrow{align-self:center;padding:0 3px;color:var(--ink-dim);font-weight:700}
+.stack-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-dim);margin:0 0 18px}
+.stack-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1.5px solid var(--border)}
+.pill.ev-disclosed{background:var(--pale);color:var(--green-deep)}
+.pill.ev-paper{background:#e2e8f5;color:#27355c}
+.pill.ev-undisclosed{background:var(--weak-bg);color:var(--weak-ink)}
+.stack-walk{margin:0;padding-left:22px;color:#2c4231;font-size:15px}
+.stack-walk li{margin:5px 0}
+.stack-sources{margin:0;padding-left:18px;font-size:14px}
+.stack-sources li{margin:3px 0}
 @media (max-width:720px){
   .featured-panel{grid-template-columns:1fr}
   .featured-panel .why{border-left:none;border-top:1px solid rgba(255,255,255,.25);padding-left:0;padding-top:14px}
@@ -130,6 +154,7 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
       <a href="#feed">Research feed</a>
       <a href="#archive">Paper archive</a>
       <a href="#industry">Industry systems</a>
+      <a href="#stacks">Ads stacks</a>
       <a href="#cited">Most cited</a>
       <button id="savedToggle" type="button" aria-pressed="false">Saved<span class="saved-count" id="savedCount">0</span></button>
     </nav>
@@ -187,6 +212,13 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
     </table></div>
     <h3 style="margin:20px 0 8px">Proposed tests</h3>
     <div class="note" id="proposedTests"></div>
+  </section>
+
+<section id="stacks" aria-labelledby="stacks-h">
+    <h2 id="stacks-h">Industry ads stacks</h2>
+    <p class="section-sub">How each big-tech ads system is put together, stage by stage — request, targeting, retrieval, pre-ranking, ranking, auction, delivery, logging, training — and how the components constrain each other. Disclosure is uneven: some companies publish papers and engineering posts for most stages, others only auction and bidding pieces. Every component is labelled by evidence: <strong>disclosed</strong> (first-party blog/docs), <strong>paper</strong> (company-authored paper), or <strong>not publicly disclosed</strong> (the stage exists, the implementation isn't public — only the generic role is described).</p>
+    <div class="stack-tabs" id="stackTabs" role="group" aria-label="Company"></div>
+    <div id="stackBody"><div class="empty">Loading ads-stack data…</div></div>
   </section>
 
   <section id="cited" aria-labelledby="cited-h">
@@ -262,6 +294,7 @@ const PROPOSED_TESTS = [
 ];
 
 let ITEMS = [], BY_ID = {}, EDITORIAL = {}, CITED = null, FEATURED_HIST = [], META = {};
+let STACKS = [], stackSel = null;
 let saved = new Set(JSON.parse(localStorage.getItem("research-radar-saved-v1") || "[]"));
 let savedOnly = false, citedCat = "", lastFocus = null;
 const topicSel = new Set();
@@ -658,6 +691,58 @@ function renderIndustry(){
   }).join("");
   $("#proposedTests").innerHTML = PROPOSED_TESTS.map(p => `<p style="margin:0 0 10px">${p}</p>`).join("");
 }
+const EV_LABEL = {"disclosed":"Disclosed", "paper":"Paper", "not publicly disclosed":"Not publicly disclosed"};
+const EV_CLASS = {"disclosed":"ev-disclosed", "paper":"ev-paper", "not publicly disclosed":"ev-undisclosed"};
+function stackFlowHTML(co){
+  const byStage = Object.fromEntries((co.components || []).map(c => [c.stage, c]));
+  const stages = (co.flow && co.flow.length) ? co.flow : (co.components || []).map(c => c.stage);
+  return stages.map((stage, i) => {
+    const c = byStage[stage] || {name:"—", evidence:"not publicly disclosed"};
+    const arrow = i < stages.length - 1 ? `<div class="flow-arrow" aria-hidden="true">→</div>` : "";
+    return `<div class="flow-box ${EV_CLASS[c.evidence] || "ev-undisclosed"}"><div class="flow-stage">${esc(stage)}</div><div class="flow-name">${esc(c.name)}</div></div>${arrow}`;
+  }).join("");
+}
+function stackCardHTML(c){
+  return `<article class="card">
+    <div class="meta-line"><span class="pill stage">${esc(c.stage)}</span><span class="pill ${EV_CLASS[c.evidence] || "ev-undisclosed"}">${esc(EV_LABEL[c.evidence] || c.evidence)}</span></div>
+    <h3>${esc(c.name)}</h3>
+    <div class="ed"><p>${esc(c.does)}</p></div>
+    <div class="ed"><h4>Inputs → outputs</h4><p>${esc(c.inputs)} → ${esc(c.outputs)}</p></div>
+    <div class="ed"><h4>Interacts with</h4><p>${esc(c.interacts)}</p></div>
+  </article>`;
+}
+function stackBodyHTML(co){
+  return `
+    <p class="stack-summary">${esc(co.summary)}</p>
+    <p class="stack-surfaces">Surfaces: ${esc(co.surfaces)}</p>
+    <div class="stack-flow" aria-label="${esc(co.name)} architecture flow">${stackFlowHTML(co)}</div>
+    <p class="stack-legend">
+      <span><span class="sw" style="background:var(--pale-2);border-color:var(--green)"></span>Disclosed — first-party blog/docs</span>
+      <span><span class="sw" style="background:#eef2fb;border-color:#7d94c4"></span>Paper — company-authored paper</span>
+      <span><span class="sw" style="background:#f4f2ea;border-style:dashed"></span>Not publicly disclosed — generic role only</span>
+    </p>
+    <div class="tile-grid">${(co.components || []).map(stackCardHTML).join("")}</div>
+    <h3 style="margin:22px 0 8px">One request, end to end</h3>
+    <ol class="stack-walk">${(co.walkthrough || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    <h3 style="margin:22px 0 8px">Feedback loop</h3>
+    <div class="note">${esc(co.feedbackLoop)}</div>
+    <h3 style="margin:22px 0 8px">Disclosure</h3>
+    <div class="note">${esc(co.disclosureNote)}</div>
+    <h3 style="margin:22px 0 8px">Sources</h3>
+    <ul class="stack-sources">${(co.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul>`;
+}
+function renderStacks(){
+  const tabs = $("#stackTabs"), body = $("#stackBody");
+  if(!STACKS.length){
+    tabs.innerHTML = "";
+    body.innerHTML = `<div class="empty">Ads-stack data (data/stacks.json) is not available yet; the rest of the site is unaffected.</div>`;
+    return;
+  }
+  if(!STACKS.some(c => c.id === stackSel)) stackSel = STACKS[0].id;
+  tabs.innerHTML = STACKS.map(c =>
+    `<button class="stack-tab" type="button" data-stack="${esc(c.id)}" aria-pressed="${c.id === stackSel ? "true" : "false"}">${esc(c.name)}</button>`).join("");
+  body.innerHTML = stackBodyHTML(STACKS.find(c => c.id === stackSel));
+}
 function renderCited(){
   const m = CITED.meta;
   $("#citedMeta").textContent = `Rolling three-year window: ${fmtDate(m.windowStart)} → ${fmtDate(m.windowEnd)} · Citation snapshot: ${m.snapshotDate ? fmtDate(m.snapshotDate) : "pending first successful OpenAlex lookup"}. Counts are cumulative OpenAlex citations.`;
@@ -721,6 +806,8 @@ document.addEventListener("click", e => {
     renderFeed(); // profile changed: For-you order (and saved view) update now
     return;
   }
+  const st = e.target.closest(".stack-tab");
+  if(st){ stackSel = st.dataset.stack; renderStacks(); return; }
   const bb = e.target.closest(".brief-btn");
   if(bb){ openBrief(bb.dataset.id, bb); }
 });
@@ -763,13 +850,15 @@ document.querySelectorAll(".cited-chip").forEach(ch => ch.addEventListener("clic
 async function loadJSON(path){ const r = await fetch(path); if(!r.ok) throw new Error(path); return r.json(); }
 (async () => {
   try{
-    const [itemsD, citedD, featD, metaD, edD] = await Promise.all([
+    const [itemsD, citedD, featD, metaD, edD, stacksD] = await Promise.all([
       loadJSON("data/items.json"), loadJSON("data/cited.json"),
       loadJSON("data/featured.json"), loadJSON("data/meta.json"),
-      loadJSON("data/editorial.json").catch(() => ({items:{}}))]);
+      loadJSON("data/editorial.json").catch(() => ({items:{}})),
+      loadJSON("data/stacks.json").catch(() => ({companies:[]}))]);
     ITEMS = itemsD.items; BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
     EDITORIAL = edD.items || {};
     CITED = citedD; FEATURED_HIST = featD.history || []; META = metaD;
+    STACKS = stacksD.companies || [];
     $("#reviewDate").textContent = META.lastResearchReview ? fmtDate(META.lastResearchReview) : "—";
     const companies = [...new Set(ITEMS.map(i => i.company))].sort();
     $("#companyFilter").innerHTML = `<option value="">All companies</option>` + companies.map(c => `<option>${esc(c)}</option>`).join("");
@@ -782,7 +871,7 @@ async function loadJSON(path){ const r = await fetch(path); if(!r.ok) throw new 
       renderFeed();
     }));
     syncPrefsUI();
-    renderFeatured(); renderProfile(); renderFeed(); renderIndustry(); renderCited(); renderHistory(); renderArchive();
+    renderFeatured(); renderProfile(); renderFeed(); renderIndustry(); renderStacks(); renderCited(); renderHistory(); renderArchive();
     syncSavedUI();
   }catch(err){
     $("#feedList").innerHTML = `<div class="empty">Could not load the research data (${esc(err.message)}). If you opened this file directly from disk, serve the folder over HTTP instead — browsers block local JSON fetches from file:// pages.</div>`;
