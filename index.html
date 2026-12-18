@@ -41,7 +41,7 @@ button.active .saved-count{background:#fff;color:var(--green)}
 .review-date{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);font-weight:700}
 h1{font-size:clamp(30px,5.2vw,46px);line-height:1.08;margin:6px 0 8px;font-weight:900;overflow-wrap:break-word}
 .hero p{max-width:760px;color:var(--ink-dim);font-size:17px;margin:0}
-section{padding:26px 0 6px}
+section{padding:26px 0 6px;scroll-margin-top:76px}
 h2{font-size:24px;font-weight:900;margin:0 0 4px}
 .section-sub{color:var(--ink-dim);margin:0 0 14px;max-width:820px}
 .featured-panel{background:var(--green-deep);color:#f2f7ec;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;margin-top:18px}
@@ -66,6 +66,11 @@ h2{font-size:24px;font-weight:900;margin:0 0 4px}
 .chip{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--pale-2);color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
 .chip-label{font-size:13px;color:var(--ink-dim);font-weight:700;margin-top:10px}
+.profile-panel{background:var(--pale-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:16px;font-size:14px;color:#2c4231}
+.profile-panel strong{color:var(--ink)}
+.profile-panel .btn-row{margin-top:10px}
+.feed-note{font-size:13px;color:var(--ink-dim);margin:0 0 12px}
+.feed-note .unmatched{font-size:12px;word-break:break-all}
 /* Tile grid: multiple tiles per row, one column on phones. */
 .tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:stretch}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column}
@@ -141,7 +146,7 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
 
   <section id="feed" aria-labelledby="feed-h">
     <h2 id="feed-h">Research feed</h2>
-    <p class="section-sub">Papers and first-party industry reports, newest first. Tiles are editorially annotated: why it is interesting, the innovative points, and the ads relevance. Items the weekly refresh added but no editor has reviewed yet are labelled as such. Open a brief for what changed and what was measured.</p>
+    <p class="section-sub">Ranked <strong>For you</strong> by default: editorial fit first (direct ads fit above adjacent, weak fit hidden), then your interest areas, similarity to papers you have saved, and recency. Saving papers tunes the ranking on this device — nothing leaves your browser. Tiles say why each paper is interesting, what is innovative, and how it maps to targeting, retrieval, ranking, or end-to-end design.</p>
     <div class="controls">
       <div class="row">
         <input type="search" id="q" placeholder="Search titles, systems, companies, editorial notes… (try TikTok, Snapchat, Taobao)" aria-label="Search the feed">
@@ -149,11 +154,27 @@ footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;co
         <select id="typeFilter" aria-label="Source type filter">
           <option value="">All source types</option><option value="paper">Papers</option><option value="industry">Industry reports</option>
         </select>
-        <select id="sortSel" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+        <select id="sortSel" aria-label="Sort order">
+          <option value="foryou" selected>For you</option>
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+      </div>
+      <div class="chip-label" id="interestLabel">Your interests (turning one off demotes those papers, never hides them):</div>
+      <div class="chips" id="interestChips" role="group" aria-labelledby="interestLabel">
+        <button class="chip interest-chip" type="button" data-interest="ads-ranking" aria-pressed="true">Ads ranking</button>
+        <button class="chip interest-chip" type="button" data-interest="retrieval" aria-pressed="true">Retrieval</button>
+        <button class="chip interest-chip" type="button" data-interest="targeting" aria-pressed="true">Targeting</button>
+        <button class="chip interest-chip" type="button" data-interest="e2e" aria-pressed="true">E2E system</button>
+        <button class="chip interest-chip" type="button" data-interest="general-recsys" aria-pressed="true">General recsys</button>
+        <button class="chip" id="hideWeakToggle" type="button" aria-pressed="true">Hide weak fit</button>
       </div>
       <div class="chip-label" id="topicLabel">Topics (multi-select — an item matches if it has any selected topic):</div>
       <div class="chips" id="topicChips" role="group" aria-labelledby="topicLabel"></div>
     </div>
+    <div class="profile-panel" id="profilePanel" aria-live="polite"></div>
+    <p class="feed-note" id="savedReport" hidden></p>
+    <p class="feed-note" id="hiddenWeakNote" hidden></p>
     <div id="feedList" class="tile-grid"></div>
   </section>
 
@@ -245,6 +266,25 @@ let saved = new Set(JSON.parse(localStorage.getItem("research-radar-saved-v1") |
 let savedOnly = false, citedCat = "", lastFocus = null;
 const topicSel = new Set();
 
+const INTEREST_KEYS = ["ads-ranking", "retrieval", "targeting", "e2e", "general-recsys"];
+const DEFAULT_PREFS = {
+  interests: Object.fromEntries(INTEREST_KEYS.map(k => [k, true])),
+  hideWeak: true,
+  sort: "foryou"
+};
+function loadPrefs(){
+  try{
+    const raw = JSON.parse(localStorage.getItem("research-radar-prefs-v1") || "{}");
+    return {
+      interests: {...DEFAULT_PREFS.interests, ...(raw.interests || {})},
+      hideWeak: raw.hideWeak !== false,
+      sort: ["foryou", "new", "old"].includes(raw.sort) ? raw.sort : "foryou"
+    };
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_PREFS)); }
+}
+let prefs = loadPrefs();
+function persistPrefs(){ localStorage.setItem("research-radar-prefs-v1", JSON.stringify(prefs)); }
+
 function persistSaved(){ localStorage.setItem("research-radar-saved-v1", JSON.stringify([...saved])); }
 function syncSavedUI(){
   $("#savedCount").textContent = saved.size;
@@ -293,27 +333,282 @@ function cardHTML(it){
     </div></article>`;
 }
 
-function matchesSearch(it, q){
+// __PURE_START__
+// Pure relevance/personalization logic: no DOM, no localStorage. Everything
+// is computed on-device from the item corpus, the editorial notes, and the
+// user's saved ids, so saved data never leaves the browser.
+const STOPWORDS = new Set(("the a an and or of for to in on with by from at as is are be this that it its we our their they " +
+  "paper system systems model models method approach using use used based via into over under between within without " +
+  "new show shows propose proposed present presents introduce introduces demonstrate demonstrates results result " +
+  "improve improves improved improving improvement performance quality large scale online offline").split(" "));
+function stemToken(w){
+  if(w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
+  if(w.length > 4 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+  return w;
+}
+function tokenize(text){
+  return (String(text || "").toLowerCase().match(/[a-z0-9]+/g) || [])
+    .filter(w => w.length >= 3 && !STOPWORDS.has(w))
+    .map(stemToken);
+}
+function itemText(it, ed){
+  ed = ed || {};
+  return [it.title, it.system, it.company, (it.topics || []).join(" "),
+    ed.stage || "", ed.why || "", (ed.innovation || []).join(" "),
+    ed.relevance || ""].join(" ");
+}
+function buildVectors(items, editorial){
+  const docs = items.map(it => tokenize(itemText(it, editorial[it.id])));
+  const df = new Map();
+  docs.forEach(tokens => new Set(tokens).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
+  const vectors = new Map();
+  items.forEach((it, i) => {
+    const counts = new Map();
+    docs[i].forEach(w => counts.set(w, (counts.get(w) || 0) + 1));
+    const vec = new Map();
+    counts.forEach((c, w) => {
+      const idf = Math.log((items.length + 1) / ((df.get(w) || 0) + 1)) + 1;
+      vec.set(w, (1 + Math.log(c)) * idf);
+    });
+    vectors.set(it.id, vec);
+  });
+  return vectors;
+}
+function cosine(a, b){
+  if(!a || !b || !a.size || !b.size) return 0;
+  let dot = 0, na = 0, nb = 0;
+  a.forEach((v, w) => { na += v * v; if(b.has(w)) dot += v * b.get(w); });
+  b.forEach(v => { nb += v * v; });
+  return (na && nb) ? dot / Math.sqrt(na * nb) : 0;
+}
+function countBy(values){
+  const m = new Map();
+  values.forEach(v => { if(v) m.set(v, (m.get(v) || 0) + 1); });
+  return m;
+}
+function topEntries(map, n){
+  return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, n).map(([k]) => k);
+}
+function buildProfile(items, editorial, savedIds){
+  const savedSet = savedIds instanceof Set ? savedIds : new Set(savedIds || []);
+  const vectors = buildVectors(items, editorial);
+  const savedItems = items.filter(it => savedSet.has(it.id));
+  const centroid = new Map();
+  savedItems.forEach(it => vectors.get(it.id).forEach((v, w) =>
+    centroid.set(w, (centroid.get(w) || 0) + v)));
+  return {
+    savedSet, savedItems, vectors, centroid,
+    stageById: new Map(items.map(it => [it.id, (editorial[it.id] || {}).stage])),
+    stageCounts: countBy(savedItems.map(it => (editorial[it.id] || {}).stage)),
+    topicCounts: countBy(savedItems.flatMap(it => it.topics || [])),
+    companyCounts: countBy(savedItems.map(it => it.company)),
+    topStages: topEntries(countBy(savedItems.map(it => (editorial[it.id] || {}).stage)), 3),
+    topTopics: topEntries(countBy(savedItems.flatMap(it => it.topics || [])), 5),
+    topCompanies: topEntries(countBy(savedItems.map(it => it.company)), 3),
+    topKeywords: topEntries(centroid, 12)
+  };
+}
+function interestMatches(it, ed){
+  ed = ed || {};
+  const topics = it.topics || [];
+  const keys = [];
+  if(ed.stage === "Ranking" && it.category === "ads") keys.push("ads-ranking");
+  if(ed.stage === "Retrieval" || topics.some(t => /retrieval/i.test(t))) keys.push("retrieval");
+  if(ed.stage === "Targeting" || topics.includes("Targeting & eligibility")) keys.push("targeting");
+  if(ed.stage === "E2E system" || topics.includes("Serving & infrastructure")) keys.push("e2e");
+  if(it.category === "search-recsys" || ed.stage === "Adjacent methods") keys.push("general-recsys");
+  return keys;
+}
+const FIT_BASE = { direct: 6, adjacent: 3, weak: 0 };
+function forYouScore(it, ed, profile, prefs, refTime){
+  const parts = {};
+  // Editorial fit base; unreviewed auto-added items sit between adjacent
+  // and weak until an editor labels them.
+  parts.fit = ed ? (FIT_BASE[ed.fit] ?? 1.5) : 1.5;
+  // Interest areas: matching an enabled interest boosts; matching only
+  // disabled interests demotes (never hides).
+  const matches = interestMatches(it, ed);
+  const enabled = matches.filter(k => prefs.interests[k]);
+  parts.interest = enabled.length
+    ? 2 + 0.3 * Math.min(enabled.length - 1, 2)
+    : (matches.length ? -2 : 0);
+  // Saved-profile similarity. Saved items are scored leave-one-out against
+  // the other saved items, so being saved never boosts an item by itself.
+  parts.profile = 0;
+  const others = profile.savedItems.filter(s => s.id !== it.id);
+  if(others.length){
+    const centroid = new Map(profile.centroid);
+    if(profile.savedSet.has(it.id)){
+      profile.vectors.get(it.id).forEach((v, w) =>
+        centroid.set(w, (centroid.get(w) || 0) - v));
+    }
+    parts.profile += 6 * cosine(profile.vectors.get(it.id), centroid);
+    const otherTopics = new Set(others.flatMap(s => s.topics || []));
+    const sharedTopics = (it.topics || []).filter(t => otherTopics.has(t)).length;
+    parts.profile += Math.min(0.8 * sharedTopics, 2.4);
+    const stage = (ed || {}).stage;
+    if(stage){
+      const sameStage = others.filter(s => profile.stageById.get(s.id) === stage).length;
+      parts.profile += 1.5 * (sameStage / others.length);
+    }
+    if(it.company && it.company !== "Academic / other" &&
+       others.some(s => s.company === it.company)) parts.profile += 1;
+  }
+  // Small recency decay relative to the newest item in the corpus.
+  const ageDays = Math.max(0, (refTime - Date.parse(it.date)) / 86400000);
+  parts.recency = 1.5 * Math.exp(-ageDays / 180);
+  const total = parts.fit + parts.interest + parts.profile + parts.recency;
+  return { total, parts };
+}
+function matchesSearchPure(it, ed, q, aliases){
   if(!q) return true;
-  const ed = EDITORIAL[it.id] || {};
-  const hay = (it.title + " " + it.system + " " + it.company + " " + it.topics.join(" ") + " " + it.summary + " " +
+  ed = ed || {};
+  const hay = (it.title + " " + it.system + " " + it.company + " " + (it.topics || []).join(" ") + " " + it.summary + " " +
     (ed.stage || "") + " " + (ed.why || "") + " " + (ed.innovation || []).join(" ") + " " + (ed.relevance || "")).toLowerCase();
   if(hay.includes(q)) return true;
-  const target = ALIASES[q];
+  const target = (aliases || {})[q];
   return target ? it.company === target : false;
 }
+function selectFeedItems(items, editorial, state){
+  const savedSet = state.savedIds instanceof Set ? state.savedIds : new Set(state.savedIds || []);
+  const byId = new Map(items.map(it => [it.id, it]));
+  const matchedSaved = [...savedSet].filter(id => byId.has(id));
+  const savedReport = {
+    total: savedSet.size,
+    matched: matchedSaved.length,
+    unmatchedIds: [...savedSet].filter(id => !byId.has(id))
+  };
+  let list, hiddenWeak = 0;
+  if(state.savedOnly){
+    // Saved view shows every saved item that exists in the feed. Search,
+    // company, type, topic, interest, and hide-weak settings never hide a
+    // saved item here.
+    list = items.filter(it => savedSet.has(it.id));
+  }else{
+    const topics = state.topics instanceof Set ? state.topics : new Set(state.topics || []);
+    list = items.filter(it =>
+      matchesSearchPure(it, editorial[it.id], state.q || "", state.aliases) &&
+      (!state.company || it.company === state.company) &&
+      (!state.type || it.type === state.type) &&
+      (topics.size === 0 || (it.topics || []).some(t => topics.has(t))));
+    if(state.hideWeak){
+      const before = list.length;
+      list = list.filter(it => (editorial[it.id] || {}).fit !== "weak");
+      hiddenWeak = before - list.length;
+    }
+  }
+  if(state.sort === "foryou"){
+    const profile = buildProfile(items, editorial, savedSet);
+    const refTime = Math.max(...items.map(it => Date.parse(it.date) || 0));
+    const scores = new Map(list.map(it =>
+      [it.id, forYouScore(it, editorial[it.id], profile, state.prefs, refTime).total]));
+    list.sort((a, b) => scores.get(b.id) - scores.get(a.id) || b.date.localeCompare(a.date));
+  }else if(state.sort === "old"){
+    list.sort((a, b) => a.date.localeCompare(b.date));
+  }else{
+    list.sort((a, b) => b.date.localeCompare(a.date));
+  }
+  return { list, hiddenWeak, savedReport };
+}
+function profileSummary(items, editorial, savedIds, interests){
+  const profile = buildProfile(items, editorial, savedIds);
+  const savedSet = profile.savedSet;
+  return {
+    savedIds: [...savedSet],
+    savedTitles: profile.savedItems.map(it => it.title),
+    topStages: profile.topStages,
+    topTopics: profile.topTopics,
+    topCompanies: profile.topCompanies,
+    topKeywords: profile.topKeywords,
+    interests: {...interests}
+  };
+}
+// __PURE_END__
+
+function renderProfile(){
+  const panel = $("#profilePanel");
+  const summary = profileSummary(ITEMS, EDITORIAL, saved, prefs.interests);
+  const matched = summary.savedTitles.length;
+  let body;
+  if(matched){
+    const bits = [];
+    if(summary.topStages.length) bits.push(`stages: <strong>${summary.topStages.map(esc).join(", ")}</strong>`);
+    if(summary.topTopics.length) bits.push(`topics: <strong>${summary.topTopics.map(esc).join(", ")}</strong>`);
+    if(summary.topCompanies.length) bits.push(`companies: <strong>${summary.topCompanies.map(esc).join(", ")}</strong>`);
+    if(summary.topKeywords.length) bits.push(`keywords: <strong>${summary.topKeywords.slice(0, 8).map(esc).join(", ")}</strong>`);
+    body = `<strong>Your relevance profile</strong> — ranking is tuned by ${matched} saved item${matched === 1 ? "" : "s"} in this browser (${bits.join(" · ")}). Similar papers rank higher; the profile never leaves this device unless you copy it below.`;
+  }else if(saved.size){
+    body = `<strong>Your relevance profile</strong> — ${saved.size} saved id${saved.size === 1 ? "" : "s"} in this browser, but none match papers in the current feed, so ranking falls back to editorial fit, interests, and recency. Saving papers from this feed will tune it.`;
+  }else{
+    body = `<strong>Your relevance profile</strong> — no saved papers yet, so ranking uses editorial fit, your interest areas, and recency. Save papers you like and similar ones will rank higher automatically.`;
+  }
+  panel.innerHTML = `${body}
+    <div class="btn-row">
+      <button class="btn ghost small" id="copyProfileBtn" type="button">Copy profile for Muse</button>
+      <span id="copyStatus" role="status"></span>
+    </div>`;
+  $("#copyProfileBtn").addEventListener("click", copyProfile);
+}
+async function copyProfile(){
+  const text = JSON.stringify(profileSummary(ITEMS, EDITORIAL, saved, prefs.interests), null, 2);
+  const status = $("#copyStatus");
+  try{
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Copied — paste it in chat and Muse can tune the retrieval pipeline to match.";
+  }catch(e){
+    // Clipboard API unavailable (permissions/insecure context): fall back to
+    // a temporary textarea + execCommand, and if that fails show the JSON.
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try{ ok = document.execCommand("copy"); }catch(err){ ok = false; }
+    ta.remove();
+    status.textContent = ok
+      ? "Copied — paste it in chat and Muse can tune the retrieval pipeline to match."
+      : "Copy failed in this browser; your profile JSON is: " + text;
+  }
+}
 function renderFeed(){
-  const q = $("#q").value.trim().toLowerCase();
-  const comp = $("#companyFilter").value, type = $("#typeFilter").value, sort = $("#sortSel").value;
-  let list = ITEMS.filter(it =>
-    (!savedOnly || saved.has(it.id)) &&
-    matchesSearch(it, q) &&
-    (!comp || it.company === comp) &&
-    (!type || it.type === type) &&
-    (topicSel.size === 0 || it.topics.some(t => topicSel.has(t))));
-  list.sort((a,b) => sort === "new" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+  const result = selectFeedItems(ITEMS, EDITORIAL, {
+    savedOnly,
+    savedIds: saved,
+    q: $("#q").value.trim().toLowerCase(),
+    company: $("#companyFilter").value,
+    type: $("#typeFilter").value,
+    topics: topicSel,
+    hideWeak: prefs.hideWeak,
+    sort: $("#sortSel").value,
+    prefs,
+    aliases: ALIASES
+  });
+  const list = result.list;
+  const report = $("#savedReport");
+  if(savedOnly){
+    const r = result.savedReport;
+    report.hidden = false;
+    report.innerHTML = `${r.total} saved · ${r.matched} in current feed · ${r.unmatchedIds.length} no longer in feed` +
+      (r.unmatchedIds.length
+        ? `<br><span class="unmatched">No longer in feed: ${r.unmatchedIds.map(esc).join(", ")}</span>`
+        : "") +
+      `<br>Saved view ignores search and filter settings so every saved paper that still exists is shown.`;
+  }else{
+    report.hidden = true;
+    report.innerHTML = "";
+  }
+  const weakNote = $("#hiddenWeakNote");
+  if(!savedOnly && prefs.hideWeak && result.hiddenWeak > 0){
+    weakNote.hidden = false;
+    weakNote.textContent = `${result.hiddenWeak} weak-fit item${result.hiddenWeak === 1 ? "" : "s"} hidden — turn off "Hide weak fit" to see ${result.hiddenWeak === 1 ? "it" : "them"} (the archive below always shows everything).`;
+  }else{
+    weakNote.hidden = true;
+    weakNote.textContent = "";
+  }
   $("#feedList").innerHTML = list.length ? list.map(cardHTML).join("") :
-    `<div class="empty">${savedOnly ? "Nothing saved matches these filters yet. Save items with the Save button and they will appear here." : "No items match these filters."}</div>`;
+    `<div class="empty">${savedOnly ? "No saved papers are in the current feed. Save items with the Save button and they will appear here." : "No items match these filters."}</div>`;
   syncSavedUI();
 }
 function renderFeatured(){
@@ -422,7 +717,8 @@ document.addEventListener("click", e => {
     const id = sb.dataset.id;
     saved.has(id) ? saved.delete(id) : saved.add(id);
     persistSaved(); syncSavedUI();
-    if(savedOnly) renderFeed();
+    renderProfile();
+    renderFeed(); // profile changed: For-you order (and saved view) update now
     return;
   }
   const bb = e.target.closest(".brief-btn");
@@ -436,8 +732,28 @@ $("#savedToggle").addEventListener("click", () => {
   renderFeed();
   document.getElementById("feed").scrollIntoView({behavior:"smooth"});
 });
-["q","companyFilter","typeFilter","sortSel"].forEach(id =>
+["q","companyFilter","typeFilter"].forEach(id =>
   document.getElementById(id).addEventListener("input", renderFeed));
+$("#sortSel").addEventListener("input", () => {
+  prefs.sort = $("#sortSel").value;
+  persistPrefs();
+  renderFeed();
+});
+function syncPrefsUI(){
+  document.querySelectorAll(".interest-chip").forEach(ch =>
+    ch.setAttribute("aria-pressed", prefs.interests[ch.dataset.interest] ? "true" : "false"));
+  $("#hideWeakToggle").setAttribute("aria-pressed", prefs.hideWeak ? "true" : "false");
+  $("#sortSel").value = prefs.sort;
+}
+document.querySelectorAll(".interest-chip").forEach(ch => ch.addEventListener("click", () => {
+  const key = ch.dataset.interest;
+  prefs.interests[key] = !prefs.interests[key];
+  persistPrefs(); syncPrefsUI(); renderFeed();
+}));
+$("#hideWeakToggle").addEventListener("click", () => {
+  prefs.hideWeak = !prefs.hideWeak;
+  persistPrefs(); syncPrefsUI(); renderFeed();
+});
 document.querySelectorAll(".cited-chip").forEach(ch => ch.addEventListener("click", () => {
   citedCat = ch.dataset.cat;
   document.querySelectorAll(".cited-chip").forEach(c => c.setAttribute("aria-pressed", c === ch ? "true" : "false"));
@@ -465,7 +781,8 @@ async function loadJSON(path){ const r = await fetch(path); if(!r.ok) throw new 
       ch.setAttribute("aria-pressed", topicSel.has(t) ? "true" : "false");
       renderFeed();
     }));
-    renderFeatured(); renderFeed(); renderIndustry(); renderCited(); renderHistory(); renderArchive();
+    syncPrefsUI();
+    renderFeatured(); renderProfile(); renderFeed(); renderIndustry(); renderCited(); renderHistory(); renderArchive();
     syncSavedUI();
   }catch(err){
     $("#feedList").innerHTML = `<div class="empty">Could not load the research data (${esc(err.message)}). If you opened this file directly from disk, serve the folder over HTTP instead — browsers block local JSON fetches from file:// pages.</div>`;
