@@ -41,6 +41,12 @@
    "itemId": "arxiv-2612.29693",
    "carryForward": false,
    "rationale": "Selected by the weekly refresh as the highest-relevance new paper (relevance score 14.5, Amazon, arXiv, 2026-12-17). Top signals: techniques (generative retrieval, generative recommendation, semantic id, sequence modeling, embeddings, tokenization); recsys context in title (recommendation); industry company (Amazon); stage in title (retrieval)."
+  },
+  {
+   "date": "2026-12-28",
+   "itemId": "arxiv-2612.35210",
+   "carryForward": false,
+   "rationale": "Selected by the weekly refresh as the highest-relevance new paper (relevance score 15.5, Kuaishou, arXiv, 2026-12-21). Top signals: recsys context in title (recommendation); ads anchors in abstract (advertising, ad/ads); industry company (Kuaishou); production evidence."
   }
  ]
 }

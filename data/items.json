@@ -1,6 +1,154 @@
 {
  "items": [
   {
+   "id": "arxiv-2612.35210",
+   "type": "paper",
+   "system": "From Sessions to Tokens",
+   "title": "From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation",
+   "company": "Kuaishou",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.35210",
+   "pdf": "https://arxiv.org/pdf/2612.35210",
+   "authors": [
+    "Kaifeng Guo",
+    "Yu Rong",
+    "Yukang Liang",
+    "Jingtong Gao",
+    "Wenlin Zhang",
+    "Xialong Liu",
+    "+3 more"
+   ],
+   "topics": [
+    "Retrieval"
+   ],
+   "category": "ads",
+   "summary": "Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation. Generative recommenders make decisions one token at a time, yet the effects of these decisions unfold over an entire session. Assigning the same credit to every token can therefore reinforce poor decisions on a successful page and penalize useful decisions on a page that performs poorly overall. To this end, we propose Session-to-Token Policy Optimization (S2T-PO), a post-training framework that connects session-level feedback to individual token decisions. Specifically, S2T-PO trac",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.33820",
+   "type": "paper",
+   "system": "Beyond the Click Path",
+   "title": "Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction",
+   "company": "Academic / other",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.33820",
+   "pdf": "https://arxiv.org/pdf/2612.33820",
+   "authors": [
+    "Shuli Wang",
+    "Yinhua Zhu",
+    "Haitao Wang",
+    "Xingxing Wang"
+   ],
+   "topics": [
+    "Ranking"
+   ],
+   "category": "ads",
+   "summary": "Conversion rate (CVR) prediction is a core signal for ranking and billing in industrial recommenders. Current CVR models are supervised inside the click space, yet on multi-entry platforms a click is not a prerequisite for conversion: a user may skip the exposing entry and still buy the item via search, recommendation, or a detail page. We call such an order a \\emph{cross-entry order}; it reflects genuine purchase intent, but click-space losses truncate it to a negative. We propose \\textsc{Ceos}, which extends supervision beyond the click space while keeping the serving score inside it. On a s",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Conversion rate (CVR) prediction is a core signal for ranking and billing in industrial recommenders.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.34367",
+   "type": "paper",
+   "system": "DG-HCA",
+   "title": "DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation",
+   "company": "Amazon",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.34367",
+   "pdf": "https://arxiv.org/pdf/2612.34367",
+   "authors": [
+    "Yuqi Lu",
+    "Jiayuan Ma",
+    "Jiajun Sun",
+    "Chenrui Wang",
+    "Jianrui Shi",
+    "Jing Li"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Ranking",
+    "Sequence modeling"
+   ],
+   "category": "search-recsys",
+   "summary": "Generative recommendation with explicit reasoning typically relies on sequence-level reinforcement learning, where a single outcome-level advantage is broadcast to all tokens in a rollout. However, for hierarchical Semantic IDs (SIDs), such coarse-grained supervision can induce conflicting credit signals: incorrect suffix decisions may be reinforced by positive advantages, while correct prefix decisions may be suppressed by negative ones. To address this issue, we propose \\textbf{DG-HCA}, a Dual-Granularity Hierarchical Credit Assignment framework for reasoning-based generative recommendation.",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Generative recommendation with explicit reasoning typically relies on sequence-level reinforcement learning, where a single outcome-level advantage is broadcast to all tokens in a rollout.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.34227",
+   "type": "paper",
+   "system": "Preference Optimization for LLM-Native M",
+   "title": "Preference Optimization for LLM-Native Music Recommendation",
+   "company": "Academic / other",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.34227",
+   "pdf": "https://arxiv.org/pdf/2612.34227",
+   "authors": [
+    "Yihan Wu",
+    "Longfei Yun",
+    "Zhuosheng Liu",
+    "Ziyun Xu",
+    "Fei Liu",
+    "Xuexin Ren",
+    "+9 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "LLM rankers"
+   ],
+   "category": "search-recsys",
+   "summary": "Recommending music for content creation is highly challenging due to extreme reward sparsity. To address this, we cast next-music recommendation as autoregressive generation over discrete Semantic IDs using a Llama-3.2-3B backbone, evaluating three post-training recipes from a shared SFT anchor: Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Self-Distillation Policy Optimization (SDPO). Testing on an industrial platform with hundreds of millions of users reveals that only DPO improves upon SFT at the decision-critical end, a result that holds under an alte",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Recommending music for content creation is highly challenging due to extreme reward sparsity.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
    "id": "arxiv-2612.29693",
    "type": "paper",
    "system": "Generative Recommendation Is Not Languag",
@@ -67,6 +215,46 @@
    "brief": {
     "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
     "changed": "Generative recommendation (GR) has emerged as a promising paradigm for end-to-end item retrieval, directly generating semantic identifiers (SIDs) of target items from user interaction histories.",
+    "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
+    "surface": "",
+    "baseline": "",
+    "targeting": "",
+    "retrieval": "",
+    "ranking": "",
+    "experiment": "Skim the paper's evaluation section and judge transfer to your ads stack before prototyping."
+   }
+  },
+  {
+   "id": "arxiv-2612.27628",
+   "type": "paper",
+   "system": "Challenges and Solutions",
+   "title": "Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations",
+   "company": "Academic / other",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "source_name": "arXiv",
+   "url": "https://arxiv.org/abs/2612.27628",
+   "pdf": "https://arxiv.org/pdf/2612.27628",
+   "authors": [
+    "Wenhan Gao",
+    "Sourabh Kulkarni",
+    "Shubhanshu Mishra",
+    "Wenjun Zhao",
+    "Alvin Chen",
+    "Jiarui Feng",
+    "+15 more"
+   ],
+   "topics": [
+    "Generative retrieval",
+    "Retrieval",
+    "Sequence modeling",
+    "LLM rankers"
+   ],
+   "category": "search-recsys",
+   "summary": "Recent successes of large language models (LLMs) and reasoning models have inspired LLM-native generative retrieval, leveraging their language and reasoning capabilities. Such a model first tokenizes items and users as semantic IDs (SIDs), grounds them in language, then learns the recommendation system itself: what items and users are, and why they interact. As the backbone remains a LLM, it can also emit a rationale before the SIDs it recommends. Reasoning recommendation models have therefore attracted attention. We report on this approach for large-scale In-Feed Recommendations (IFR), descri",
+   "brief": {
+    "evidence": "arXiv preprint, added by the automated weekly refresh; this brief is abstract-derived and has not had editorial review",
+    "changed": "Recent successes of large language models (LLMs) and reasoning models have inspired LLM-native generative retrieval, leveraging their language and reasoning capabilities.",
     "measured": "See the abstract at the original source for reported results; the automated refresh does not extract metrics.",
     "surface": "",
     "baseline": "",
